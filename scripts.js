@@ -73,11 +73,6 @@ $(document).ready(function() {
         history.pushState(null, "", urlFor($(this).attr("href").substring(1)));
     });
 
-    // Highlight author name in publications
-    $(".authors").each(function() {
-        $(this).html($(this).html().replace("Jonathan Mace", "<span class='jonathanmace'>Jonathan Mace</span>"));
-    });
-
     // Collapsible research sections: expand/collapse all, and keep the URL pointing at the opened section
     $(".research-group .expand-all").on("click", function(e) {
         e.preventDefault();
@@ -95,6 +90,14 @@ $(document).ready(function() {
         const details = this.parentElement;
         history.replaceState({ scrollY: window.scrollY }, "", urlFor(details.open ? "research" : details.id));
     });
+
+    // Mark the page once the masthead has scrolled out of view (the sticky nav then shows the name)
+    const masthead = document.querySelector(".masthead");
+    if (masthead && "IntersectionObserver" in window) {
+        new IntersectionObserver(function(entries) {
+            document.body.classList.toggle("scrolled", !entries[0].isIntersecting);
+        }).observe(masthead);
+    }
 
     // In-page links to other tabs or to research sections
     $("a.internal-link").on("click", function(e) {

@@ -1,108 +1,68 @@
-/* Fonts */
-@import url('https://fonts.googleapis.com/css?family=Merriweather:300,300i,400,400i,700,700i,900,900i');
+/* =============================================================================
+   jonathanmace.github.io - "Marginalia"
 
-@font-face {
-    font-family: proxima-nova;
-    src: url(https://use.typekit.net/af/f80f1d/00000000000000003b9aefb8/27/l?primer=7cdcb44be4a7db8877ffa5c0007b8dd865b3bbc383831fe2ea177f62257a9191&fvd=n7&v=3) format("woff2"),
-         url(https://use.typekit.net/af/f80f1d/00000000000000003b9aefb8/27/d?primer=7cdcb44be4a7db8877ffa5c0007b8dd865b3bbc383831fe2ea177f62257a9191&fvd=n7&v=3) format("woff"),
-         url(https://use.typekit.net/af/f80f1d/00000000000000003b9aefb8/27/a?primer=7cdcb44be4a7db8877ffa5c0007b8dd865b3bbc383831fe2ea177f62257a9191&fvd=n7&v=3) format("opentype");
-    font-weight: 700;
-    font-style: normal;
+   One reading column (the spine) shared by every tab; labels, years, photo and
+   controls hang in the margin to its left. Two voices: Source Serif 4 for prose,
+   Inter for apparatus. Ink, greys, and one signal accent shared with the CV.
+   Fonts are loaded in index.html.
+   ============================================================================= */
+
+:root {
+    --serif: "Source Serif 4", Georgia, serif;
+    --sans: Inter, "Helvetica Neue", Arial, sans-serif;
+
+    --ink: #1b1b1f;
+    --text: #2b2b30;
+    --muted: #6b6b73;
+    --faint: #9b9ba3;
+    --rule: #e6e4df;
+    --paper: #fdfcfa;
+    --accent: #d8452b;
+    --link-line: rgba(216, 69, 43, 0.45);
+
+    --measure: 40rem;      /* the spine */
+    --margin: 9rem;        /* label column to its left */
+    --gap: 2.25rem;
+    --u: 1.65rem;          /* rhythm unit = one body line */
 }
 
-@font-face {
-    font-family: proxima-nova;
-    src: url(https://use.typekit.net/af/7f382d/00000000000000003b9aefbc/27/l?primer=7cdcb44be4a7db8877ffa5c0007b8dd865b3bbc383831fe2ea177f62257a9191&fvd=n3&v=3) format("woff2"),
-         url(https://use.typekit.net/af/7f382d/00000000000000003b9aefbc/27/d?primer=7cdcb44be4a7db8877ffa5c0007b8dd865b3bbc383831fe2ea177f62257a9191&fvd=n3&v=3) format("woff"),
-         url(https://use.typekit.net/af/7f382d/00000000000000003b9aefbc/27/a?primer=7cdcb44be4a7db8877ffa5c0007b8dd865b3bbc383831fe2ea177f62257a9191&fvd=n3&v=3) format("opentype");
-    font-weight: 300;
-    font-style: normal;
-}
-
-@font-face {
-    font-family: proxima-nova;
-    src: url(https://use.typekit.net/af/0fcc66/00000000000000003b9aefbd/27/l?primer=7cdcb44be4a7db8877ffa5c0007b8dd865b3bbc383831fe2ea177f62257a9191&fvd=i3&v=3) format("woff2"),
-         url(https://use.typekit.net/af/0fcc66/00000000000000003b9aefbd/27/d?primer=7cdcb44be4a7db8877ffa5c0007b8dd865b3bbc383831fe2ea177f62257a9191&fvd=i3&v=3) format("woff"),
-         url(https://use.typekit.net/af/0fcc66/00000000000000003b9aefbd/27/a?primer=7cdcb44be4a7db8877ffa5c0007b8dd865b3bbc383831fe2ea177f62257a9191&fvd=i3&v=3) format("opentype");
-    font-weight: 300;
-    font-style: italic;
-}
-
-@font-face {
-    font-family: proxima-nova;
-    src: url(https://use.typekit.net/af/aae429/00000000000000003b9aefbe/27/l?primer=7cdcb44be4a7db8877ffa5c0007b8dd865b3bbc383831fe2ea177f62257a9191&fvd=n5&v=3) format("woff2"),
-         url(https://use.typekit.net/af/aae429/00000000000000003b9aefbe/27/d?primer=7cdcb44be4a7db8877ffa5c0007b8dd865b3bbc383831fe2ea177f62257a9191&fvd=n5&v=3) format("woff"),
-         url(https://use.typekit.net/af/aae429/00000000000000003b9aefbe/27/a?primer=7cdcb44be4a7db8877ffa5c0007b8dd865b3bbc383831fe2ea177f62257a9191&fvd=n5&v=3) format("opentype");
-    font-weight: 500;
-    font-style: normal;
-}
-
-/* Base styles */
-b {
-    font-weight: bold !important;
+/* ---- Base ---- */
+/* Always reserve the scrollbar's space, so short tabs (Contact) don't shift sideways */
+html {
+    scrollbar-gutter: stable;
 }
 
 body.me {
-    color: #121212;
-    font-family: 'Merriweather', serif;
-    font-weight: 300;
-    background: #fff;
-    font-size: 1rem;
-    line-height: 1.5rem;
+    background: var(--paper);
+    color: var(--text);
+    font-family: var(--serif);
+    font-optical-sizing: auto;
+    font-weight: 400;
+    font-size: 1.125rem;
+    line-height: var(--u);
+    -webkit-font-smoothing: antialiased;
+    font-kerning: normal;
 }
 
 body, wrapper {
     min-height: 100vh;
 }
 
-/* Typography */
-h1 {
-    margin-top: 20px;
-    font-family: proxima-nova, "Proxima Nova", "Helvetica Neue", Helvetica, Arial, sans-serif;
+.flex-fill {
+    flex: 1 1 auto;
 }
 
-h2 {
-    font-size: 18px;
-    margin-top: 20px;
+b {
+    font-weight: bold !important;
 }
 
-h3 {
-    font-size: 16px;
+body.me p {
+    margin-bottom: calc(var(--u) * 0.6);
+    text-wrap: pretty;
 }
 
-/* Links */
-body.me a {
-    color: #57B;
-}
-
-body.me a:hover {
-    color: #46A;
-}
-
-.tab-content a {
-    border-bottom: 0.0625rem solid #dcdcdc;
-    transition: border-color .15s ease-out;
-}
-
-.tab-content a:hover {
-    text-decoration: none;
-    border-bottom: 1px solid #46A;
-}
-
-.tab-content a.orangelink {
-    color: #e05e00;
-}
-
-.tab-content a.orangelink:hover {
-    color: #d04e00;
-    border-bottom: 1px solid #d04e00;
-}
-
-/* Layout */
-body.me .col-xl-8 {
-    padding-left: 0;
-    margin-left: 15px;
-    border-left: 1px solid #dcdcdc;
+body.me i, body.me em {
+    font-style: italic;
 }
 
 body.me .container {
@@ -110,145 +70,415 @@ body.me .container {
     padding-right: 15px;
 }
 
-.container h1 {
-    padding-bottom: 1rem;
+/* Links: ink, with a quiet accent underline that firms up on hover */
+body.me a {
+    color: var(--ink);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.18em;
+    text-decoration-color: var(--link-line);
+    transition: text-decoration-color .15s ease-out, color .15s ease-out;
 }
 
-.container .aboutme,
-.container .researchinterests {
-    padding-bottom: 1rem;
+body.me a:hover {
+    color: var(--accent);
+    text-decoration-color: var(--accent);
 }
 
-.flex-fill {
-    flex: 1 1 auto;
+::selection {
+    background: rgba(216, 69, 43, 0.16);
 }
 
-/* Header */
-.top-info {
-    padding-top: 1rem;
-    padding-bottom: 1rem;
+body.me a:focus-visible,
+summary:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 2px;
 }
 
-.header-name {
-    text-align: center;
-    margin: auto;
-    padding-top: 20px;
-    padding-bottom: 20px;
+summary:focus {
+    outline: none;
 }
 
-.header-name h1 {
-    font-family: proxima-nova, "Proxima Nova", "Helvetica Neue", Helvetica, Arial, sans-serif;
-    font-size: 42px;
-    font-weight: 700;
-    letter-spacing: 1px;
+/* ---- Masthead: aligned to the spine ---- */
+.masthead {
+    width: min(var(--measure), calc(100% - 2.5rem));
+    margin: 4.5rem auto 0;
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+}
+
+.header-photo {
+    width: 76px;
+    height: 76px;
+    border-radius: 50%;
+    flex: 0 0 auto;
+    filter: saturate(0.9);
+}
+
+.masthead h1 {
+    font-family: var(--serif);
+    font-optical-sizing: auto;
+    font-weight: 600;
+    font-size: 2.6rem;
+    line-height: 1.05;
+    letter-spacing: -0.015em;
+    color: var(--ink);
+    margin: 0 0 0.45rem;
+    padding: 0;
+}
+
+.masthead-role,
+.masthead-links {
+    font-family: var(--sans);
+    font-size: 0.875rem;
+    line-height: 1.45;
+    color: var(--muted);
+}
+
+.masthead-role .role-title {
+    color: var(--ink);
+    font-weight: 600;
+}
+
+.masthead-role .role-org::before {
+    content: "·";
+    margin: 0 0.4em 0 0.15em;
+    color: var(--faint);
+}
+
+.masthead-links {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    column-gap: 1.1rem;
+    margin-top: 0.15rem;
+}
+
+.masthead-links i {
+    margin-right: 0.35em;
+    font-size: 0.95em;
+}
+
+body.me .masthead-links a {
+    color: var(--muted);
+    text-decoration: none;
+}
+
+body.me .masthead-links a:hover {
+    color: var(--accent);
+}
+
+/* ---- Navigation: sticky, aligned to the spine; an accent underline marks the tab ---- */
+.navshell {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: rgba(253, 252, 250, 0.92);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    margin-top: 2rem;
+    margin-bottom: 3rem;
+}
+
+.sitenav {
+    width: min(var(--measure), calc(100% - 2.5rem));
+    margin: 0 auto;
+    border-bottom: 1px solid var(--rule);
+}
+
+.sitenav .nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 1.75rem;
     margin: 0;
-    color: #333;
+    padding: 0;
 }
 
-.personal-details {
-    font-family: proxima-nova, "Proxima Nova", "Helvetica Neue", Helvetica, Arial, sans-serif;
-    font-size: 18px;
-    text-align: left;
-    line-height: 1.2;
-    padding-top: 1rem;
-    padding-right: 10px;
-    padding-left: 10px;
-    margin: 0px 15px;
-}
-
-.no-wrap {
+body.me .sitenav .nav-link {
+    font-family: var(--sans);
+    font-size: 0.9375rem;
+    font-weight: 500;
+    color: var(--muted);
+    margin: 0 0 -1px;
+    padding: 0.85rem 0 0.75rem;
+    border-bottom: 2px solid transparent;
+    text-decoration: none;
+    background: none;
     white-space: nowrap;
 }
 
-/* Navigation */
-.me .navbar {
-    font-family: proxima-nova, "Proxima Nova", "Helvetica Neue", Helvetica, Arial, sans-serif;
-    border-style: none;
-    font-size: 20px;
+body.me .sitenav .nav-link:hover {
+    color: var(--ink);
+}
+
+body.me .sitenav .nav-link.active {
+    color: var(--ink);
+    border-bottom-color: var(--accent);
+}
+
+.sitenav .nav-item:last-child {
+    margin-left: auto;
+}
+
+.sitenav .nav-link i {
+    padding-right: 0.35em !important;
+}
+
+/* ---- The spine: every tab's content uses the same column ---- */
+.about-page,
+.research-detail,
+#publications .publications,
+.contactme {
+    max-width: var(--measure);
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+}
+
+#contactme .col-xl-7 {
+    flex: 0 0 100%;
+    max-width: 100%;
+}
+
+/* Margin labels: one style for section names, group names and years */
+.about-heading,
+.research-group-label > span,
+.pub-year-label,
+#publications h2 {
+    font-family: var(--sans) !important;
+    font-size: 0.75rem !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.09em !important;
+    text-transform: uppercase;
+    color: var(--muted) !important;
+    line-height: 1.2rem !important;
+}
+
+/* ---- About Me ---- */
+.about-page {
+    padding-bottom: 2.5rem;
+}
+
+.aboutme-lede {
     margin-bottom: 2rem;
-    border-top: 1px solid #dcdcdc;
-    border-bottom: 1px solid #dcdcdc;
 }
 
-.nav-link {
-    margin-right: 1rem;
-    margin-left: 1rem;
-    padding-top: 0;
-    padding-bottom: 0;
+.aboutme-lede-text p {
+    font-size: 1.5rem;
+    line-height: 1.25;
+    font-weight: 400;
+    letter-spacing: -0.005em;
+    color: var(--ink);
+    margin-bottom: 0.9rem;
 }
 
-.nav-item .nav-link.active {
-    font-weight: 500;
-}
-
-.nav-pills .nav-link.active,
-.nav-pills .show > .nav-link {
-    background-color: inherit !important;
-}
-
-/* Contact */
-.contact-icon {
-    display: inline-block;
-    padding-right: 10px;
-    text-align: center;
-    width: 35px;
-}
-
-.contact-title {
-    width: 150px;
-    display: inline-block;
-    padding-right: 10px;
-    font-weight: 700;
-}
-
-/* News and Lists */
-.news .newsentries li,
-.researchgroup .researchquestions li,
-.awards .awardslist li {
-    padding-top: 8px;
-    padding-bottom: 8px;
-    text-align: left;
-}
-
-/* Photo */
-.macephoto {
-    width: 250px;
-    height: 250px;
-    object-fit: cover;
-    object-position: 80% 10px;
-}
-
-/* Thesis */
-.thesis {
-    padding-left: 10px;
+.aboutme-lede-text p:last-child {
+    color: var(--accent);
     font-style: italic;
+    margin-bottom: 0;
+}
+
+.about-group {
+    margin-top: 3.5rem;
+    position: relative;
+}
+
+h2.about-heading {
+    margin: 0 0 1rem;
+}
+
+p.project {
+    margin-bottom: 1rem;
+}
+
+p.project > b > i {
+    font-style: normal;
+    font-weight: 600;
+    color: var(--ink);
+}
+
+.intro-more,
+.project-meta {
+    font-family: var(--sans);
+    font-size: 0.8rem;
+    white-space: nowrap;
+}
+
+.project-meta {
+    color: var(--muted);
+    margin-left: 0.15rem;
+}
+
+/* Small paper icon before links to PDFs */
+#aboutme a[href$=".pdf"]::before,
+#aboutme a.pdf-link::before {
+    content: "\f1c1";
+    font-family: "Font Awesome 5 Free";
+    font-weight: 400;
+    font-style: normal;
+    font-size: 0.8em;
+    margin-right: 0.25em;
+    display: inline-block;
+}
+
+/* Project venue links: small sans text, larger icon */
+#aboutme p.project > a[href$=".pdf"] {
+    font-family: var(--sans);
     font-size: 0.8rem;
 }
 
-/* Footer */
-.myfooter {
-    border-top: 1px solid #dcdcdc;
-    padding-top: 0.5rem;
-    margin-top: 1rem;
-    font-size: 15px;
+#aboutme p.project > a[href$=".pdf"]::before {
+    font-size: 1.15em;
+    margin-right: 0.3em;
+    vertical-align: -0.05em;
 }
 
-/* Publications: same reading column as the About Me and Research tabs */
-#publications .publications {
-    max-width: 46rem;
-    margin-left: auto;
-    margin-right: auto;
-    padding-left: 0;
-    padding-right: 0;
+#aboutme .aboutme-intro a.pdf-link::before {
+    margin-right: 0.3em;
+    vertical-align: -0.03em;
 }
 
-/* Publications: entries set like the Research tab's paper references -
-   sans apparatus, medium-weight title, muted authors and details, pale left rule */
-.pub-years {
-    margin-top: 1.5rem;
+/* ---- Research ---- */
+.research-group {
+    margin-top: 3.5rem;
+    position: relative;
 }
 
-.pub-year {
+.research-group-label {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding-bottom: 0.6rem;
+}
+
+.research-group-label .expand-all {
+    font-family: var(--sans);
+    font-size: 0.8rem;
+}
+
+.research-group .group-intro {
+    margin-bottom: 1.25rem;
+}
+
+/* Collapsible sections: ruled rows, a chevron hanging in the gutter */
+details.research-section {
+    border-top: 1px solid var(--rule);
+}
+
+details.research-section:last-of-type {
+    border-bottom: 1px solid var(--rule);
+}
+
+details.research-section > summary {
+    list-style: none;
+    cursor: pointer;
+    position: relative;
+    padding: 0.95rem 0 0.9rem;
+}
+
+details.research-section > summary::-webkit-details-marker {
+    display: none;
+}
+
+details.research-section > summary::before {
+    content: "\f054";
+    font-family: "Font Awesome 5 Free";
+    font-weight: 900;
+    position: absolute;
+    left: -1.6rem;
+    top: 1.45rem;
+    font-size: 10px;
+    line-height: 1;
+    color: var(--faint);
+    transition: transform .15s ease-out;
+}
+
+details.research-section > summary:hover::before,
+details.research-section[open] > summary::before {
+    color: var(--accent);
+}
+
+details.research-section[open] > summary::before {
+    transform: rotate(90deg);
+}
+
+details.research-section > summary h2 {
+    display: inline;
+    margin: 0;
+    font-family: var(--serif);
+    font-size: 1.3rem;
+    font-weight: 550;
+    letter-spacing: -0.005em;
+    color: var(--ink);
+}
+
+details.research-section > summary:hover h2 {
+    color: var(--accent);
+}
+
+.summary-teaser {
+    display: block;
+    padding-top: 0.2rem;
+    font-family: var(--sans);
+    font-size: 0.875rem;
+    line-height: 1.45;
+    color: var(--muted);
+}
+
+details.research-section > .row {
+    padding: 0.25rem 0 1.25rem;
+}
+
+/* Topic headings within a section (space above > below, so each binds to its text) */
+.research-section h3.topic {
+    font-family: var(--sans);
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--ink);
+    margin-top: 1.75rem;
+    margin-bottom: 0.3rem;
+}
+
+.research-section .col > h3.topic:first-child {
+    margin-top: 0.25rem;
+}
+
+/* Paper references, set as apparatus */
+.related-papers {
+    font-family: var(--sans);
+    font-size: 0.82rem;
+    line-height: 1.45;
+    border-left: 2px solid var(--accent);
+    padding-left: 0.9rem;
+    margin-bottom: 1.25rem;
+}
+
+li > .related-papers {
+    margin-top: 0.5rem;
+    margin-bottom: 0.75rem;
+}
+
+.related-papers .ref + .ref {
+    margin-top: 0.45rem;
+}
+
+.related-papers .ref-title {
+    color: var(--ink);
+    font-weight: 500;
+}
+
+.related-papers .ref-meta {
+    color: var(--muted);
+}
+
+/* ---- Publications ---- */
+.pub-years,
+.pub-year,
+.pub-list,
+.pub {
     position: relative;
 }
 
@@ -257,19 +487,22 @@ body.me .container {
 }
 
 .pub-year-label {
-    font-family: proxima-nova, "Proxima Nova", "Helvetica Neue", Helvetica, Arial, sans-serif;
-    font-size: 1rem;
-    font-weight: 500;
-    line-height: 1.4rem;
-    letter-spacing: 0.04em;
-    color: rgba(0, 0, 0, 0.4);
+    font-size: 0.9rem !important;
+    font-weight: 500 !important;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.02em !important;
+    line-height: 1.4rem !important;
     margin: 0 0 0.5rem 0;
 }
 
 .pub-list {
-    font-family: proxima-nova, "Proxima Nova", "Helvetica Neue", Helvetica, Arial, sans-serif;
-    border-left: 2px solid #e8eef6;
-    padding-left: 1rem;
+    font-family: var(--sans);
+    border-left: 1px solid var(--rule);
+    padding-left: 1.1rem;
+}
+
+.pub-list-flat {
+    margin-top: 0.5rem;
 }
 
 .pub + .pub {
@@ -277,39 +510,41 @@ body.me .container {
 }
 
 .pub-title {
-    font-size: 1rem;
-    font-weight: 500;
+    font-family: var(--serif);
+    font-size: 1.05rem;
+    font-weight: 520;
     line-height: 1.4rem;
-    color: #333;
+    color: var(--ink);
     text-wrap: pretty;
 }
 
 .pub-authors,
 .pub-meta {
-    font-size: 0.9rem;
-    line-height: 1.3rem;
+    font-size: 0.82rem;
+    line-height: 1.25rem;
 }
 
 .pub-authors {
-    margin-top: 0.1rem;
-    color: rgba(0, 0, 0, 0.6);
+    color: var(--muted);
+    margin-top: 0.2rem;
 }
 
 .pub-authors .me {
-    font-weight: 500;
-    color: #333;
+    color: var(--ink);
+    font-weight: 600;
 }
 
 .pub-meta {
-    color: rgba(0, 0, 0, 0.4);
+    color: var(--faint);
 }
 
 .pub-venue {
-    color: rgba(0, 0, 0, 0.6);
+    color: var(--text);
+    font-weight: 500;
 }
 
 .pub-award {
-    color: #a8641c;
+    color: var(--accent);
 }
 
 .pub-award i {
@@ -334,7 +569,122 @@ body.me .container {
     box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
 }
 
-/* Wide screens: hang each year in the margin, level with its first title */
+/* Trace motif: the rule is a timeline; each year is a node, each paper a span tick */
+.pub-list .pub::before {
+    content: "";
+    position: absolute;
+    left: -1.1rem;
+    top: 0.7rem;
+    width: 0.55rem;
+    height: 1px;
+    background: var(--faint);
+}
+
+.pub-year > .pub-list::before {
+    content: "";
+    position: absolute;
+    left: -4px;
+    top: calc(0.7rem - 3px);
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--accent);
+    z-index: 1;
+}
+
+.pub-year .pub:first-child::before {
+    display: none;
+}
+
+/* Sections after the paper list */
+#publications h2 {
+    margin-top: 4rem;
+    margin-bottom: 1rem;
+}
+
+.publications .links a {
+    font-weight: 500;
+}
+
+/* Lists: text on the spine, a span tick hangs in the gutter */
+#publications ul {
+    list-style: none;
+    padding-left: 0;
+    margin-bottom: 0;
+}
+
+#publications ul li {
+    position: relative;
+    padding: 0.2rem 0;
+}
+
+#publications ul li::before {
+    content: "";
+    position: absolute;
+    left: -1.1rem;
+    top: calc(0.2rem + 0.8em);
+    width: 0.55rem;
+    height: 1px;
+    background: var(--faint);
+}
+
+#publications .row p:last-child {
+    margin-bottom: 0;
+}
+
+#publications .row p + ul {
+    margin-top: -0.3rem;
+}
+
+#publications .row ul + p {
+    margin-top: 0.9rem;
+}
+
+/* ---- Contact ---- */
+.contactme p {
+    display: flex;
+    align-items: baseline;
+}
+
+.contact-icon {
+    display: inline-block;
+    color: var(--accent);
+    width: 1.75rem;
+    text-align: left;
+}
+
+/* ---- Footer ---- */
+body.me .footer .container,
+.myfooter .row {
+    max-width: none;
+    margin: 0;
+    padding: 0;
+}
+
+.myfooter {
+    width: min(var(--measure), calc(100% - 2.5rem));
+    margin: 5rem auto 0;
+    padding: 1rem 0 2.5rem;
+    border-top: 1px solid var(--rule);
+    font-family: var(--sans);
+    font-size: 0.8rem;
+}
+
+.myfooter .col-md {
+    text-align: left;
+    color: var(--faint) !important;
+    padding: 0 !important;
+}
+
+/* ---- Tablets and up ---- */
+@media (min-width: 576px) {
+    .contact-icon {
+        position: absolute;
+        margin-left: -1.75rem;
+    }
+}
+
+/* Publication years hang in the margin, level with their first title */
 @media (min-width: 992px) {
     .pub-year-label {
         position: absolute;
@@ -346,342 +696,143 @@ body.me .container {
     }
 }
 
-h2.pub-section-heading {
-    margin-top: 3.5rem;
-    margin-bottom: 1rem;
-}
-
-.pub-list-flat {
-    margin-top: 0.5rem;
-}
-
-.publications .links a {
-    text-decoration: underline;
-    font-weight: 500;
-}
-
-/* Publications: phones - drop nested container padding, as on the About Me and Research tabs */
-@media (max-width: 575px) {
-    #publications .container {
-        padding-left: 0;
-        padding-right: 0;
-    }
-}
-
-/* Research: narrower reading column */
-.research-detail {
-    max-width: 46rem;
-    margin-left: auto;
-    margin-right: auto;
-}
-
-/* Same text width as the About Me column (.about-page) at every viewport:
-   without its own side padding, this .container's .row/.col gutters cancel
-   out and the text spans the full column. (#research outranks the
-   body.me .container padding rule.) */
-#research .research-detail {
-    padding-left: 0;
-    padding-right: 0;
-}
-
-/* Research: collapsible sections */
-.research-group {
-    margin-top: 2rem;
-}
-
-.research-group-label {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    font-family: proxima-nova, "Proxima Nova", "Helvetica Neue", Helvetica, Arial, sans-serif;
-    font-size: 13px;
-    letter-spacing: 1px;
-    text-transform: uppercase;
-    color: rgba(0, 0, 0, 0.5);
-    padding-bottom: 8px;
-}
-
-.research-group-label .expand-all {
-    text-transform: none;
-    letter-spacing: 0;
-    font-size: 14px;
-}
-
-.research-group .group-intro {
-    margin-bottom: 1rem;
-}
-
-details.research-section {
-    border: 2px solid transparent;
-    border-radius: 6px;
-    margin-bottom: 8px;
-}
-
-details.research-section[open] {
-    border-color: #e8eef6;
-}
-
-details.research-section > summary {
-    list-style: none;
-    cursor: pointer;
-    padding: 14px 1.25rem 12px calc(1.25rem + 1.4em);
-    position: relative;
-    background: #e8eef6;
-    border-radius: 4px;
-    transition: background-color .15s ease-out;
-}
-
-details.research-section[open] > summary {
-    border-radius: 4px 4px 0 0;
-}
-
-details.research-section > summary:hover {
-    background: #dfe7f2;
-}
-
-details.research-section > summary::-webkit-details-marker {
-    display: none;
-}
-
-details.research-section > summary::before {
-    content: "\f054";
-    font-family: "Font Awesome 5 Free";
-    font-weight: 900;
-    position: absolute;
-    left: 1.25rem;
-    top: 20px;
-    font-size: 11px;
-    line-height: 1;
-    color: #57B;
-    transition: transform .15s ease-out;
-}
-
-details.research-section[open] > summary::before {
-    transform: rotate(90deg);
-}
-
-details.research-section > summary h2 {
-    display: inline;
-    margin: 0;
-}
-
-details.research-section > summary:hover h2 {
-    color: #46A;
-}
-
-.summary-teaser {
-    display: block;
-    padding-top: 4px;
-    font-size: 0.9rem;
-    color: rgba(0, 0, 0, 0.55);
-}
-
-details.research-section > .row {
-    padding: 1.25rem 1.25rem 0.75rem calc(1.25rem + 1.4em);
-}
-
-details.research-section > .row p,
-.research-detail > .row p,
-.research-group .group-intro {
-    line-height: 1.65;
-}
-
-/* Research: paper references, set as apparatus in the sans used for headings and nav */
-.related-papers {
-    margin-top: -0.3rem;
-    margin-bottom: 1rem;
-    font-family: proxima-nova, "Proxima Nova", "Helvetica Neue", Helvetica, Arial, sans-serif;
-    font-size: 0.9rem;
-    line-height: 1.35;
-    border-left: 2px solid #e8eef6;
-    padding-left: 0.8rem;
-}
-
-.related-papers .ref + .ref {
-    margin-top: 0.45rem;
-}
-
-.related-papers .ref-title {
-    font-weight: 500;
-    color: #444;
-}
-
-.related-papers .ref-meta {
-    color: rgba(0, 0, 0, 0.5);
-}
-li > .related-papers {
-    margin-top: 0.5rem;
-    margin-bottom: 0.75rem;
-}
-
-/* Research: topic headings within a section (space above > below, so each binds to its text) */
-.research-section h3.topic {
-    font-family: proxima-nova, "Proxima Nova", "Helvetica Neue", Helvetica, Arial, sans-serif;
-    font-size: 1.1rem;
-    font-weight: 700;
-    color: #222;
-    margin-top: 1.75rem;
-    margin-bottom: 0.3rem;
-}
-
-.research-section .col > h3.topic:first-child {
-    margin-top: 0.25rem;
-}
-
-/* Research: phones - drop nested container padding and the title indent */
-@media (max-width: 575px) {
-    #research .container {
-        padding-left: 0;
-        padding-right: 0;
+/* ---- Wide screens: every label hangs in the margin, and the spine shifts right
+   so that margin + spine are centred together ---- */
+@media (min-width: 1100px) {
+    :root {
+        --shift: calc((var(--margin) + var(--gap)) / 2);
     }
 
-    details.research-section > summary {
-        padding: 12px 0.9rem 10px 2.1rem;
+    .masthead,
+    .sitenav,
+    .about-page,
+    .research-detail,
+    #publications .publications,
+    .contactme,
+    .myfooter {
+        position: relative;
+        left: var(--shift);
     }
 
-    details.research-section > summary::before {
-        left: 0.85rem;
-        top: 18px;
+    .header-photo {
+        position: absolute;
+        left: calc(-1 * (var(--gap) + 76px));
+        top: 50%;
+        transform: translateY(-50%);
     }
 
-    details.research-section > .row {
-        padding: 1rem 0.9rem 0.5rem 0.9rem;
-    }
-}
-
-/* About Me: intro, current-work cards, and highlights (styled to match the Research tab) */
-.about-page {
-    max-width: 46rem;
-    margin-left: auto;
-    margin-right: auto;
-    padding-bottom: 2.5rem;
-}
-
-.aboutme-lede {
-    margin-bottom: 1.4rem;
-}
-
-.aboutme-lede-text p {
-    font-size: 1.2rem;
-    line-height: 1.5;
-    text-wrap: pretty;
-    margin-bottom: 1.1rem;
-}
-
-.aboutme-lede-text p:last-child {
-    font-size: 1.08rem;
-    color: #333;
-    margin-bottom: 0;
-}
-.aboutme-intro p {
-    line-height: 1.65;
-}
-
-.header-email {
-    padding-top: 0.3rem;
-    font-size: 0.9rem;
-    color: rgba(0, 0, 0, 0.6);
-}
-
-.about-group {
-    margin-top: 2.25rem;
-}
-
-/* About Me: project highlights - a list of paragraphs, name bolded inline, details trailing in small sans */
-h2.about-heading {
-    font-size: 1.35rem;
-    font-weight: 400;
-    color: #222;
-    margin: 0 0 1rem 0;
-    padding-bottom: 0.5rem;
-    border-bottom: 2px solid #e8eef6;
-}
-
-p.project {
-    line-height: 1.65;
-    margin-bottom: 0.9rem;
-}
-
-.intro-more {
-    font-family: proxima-nova, "Proxima Nova", "Helvetica Neue", Helvetica, Arial, sans-serif;
-    font-size: 0.85rem;
-    white-space: nowrap;
-}
-
-.project-meta {
-    font-family: proxima-nova, "Proxima Nova", "Helvetica Neue", Helvetica, Arial, sans-serif;
-    font-size: 0.85rem;
-    color: rgba(0, 0, 0, 0.5);
-    margin-left: 0.15rem;
-    white-space: nowrap;
-}
-/* About Me: phones - reclaim width from nested containers */
-@media (max-width: 575px) {
-    #aboutme .container {
-        padding-left: 0;
-        padding-right: 0;
-    }
-
-    .aboutme-lede-text p {
+    /* once the masthead scrolls away, the name rides in the margin beside the sticky nav */
+    .sitenav::before {
+        content: "Jonathan Mace";
+        position: absolute;
+        right: calc(100% + var(--gap));
+        top: 50%;
+        transform: translateY(-50%);
+        white-space: nowrap;
+        font-family: var(--serif);
+        font-weight: 600;
         font-size: 1.05rem;
+        color: var(--ink);
+        opacity: 0;
+        transition: opacity .2s ease-out;
+        pointer-events: none;
     }
 
-    .aboutme-lede-text p:last-child {
-        font-size: 0.97rem;
+    body.scrolled .sitenav::before {
+        opacity: 1;
     }
 
-    .project-meta {
-        white-space: normal;
+    .about-group > .about-heading,
+    .research-group-label > span {
+        position: absolute;
+        left: calc(-1 * (var(--margin) + var(--gap)));
+        width: var(--margin);
+        text-align: right;
+        margin: 0 !important;
+        top: 0.35rem;
+    }
+
+    .research-group-label {
+        display: block;
+        height: 0;
+        padding: 0;
+        margin: 0;
+    }
+
+    .research-group-label .expand-all {
+        position: absolute;
+        left: calc(-1 * (var(--margin) + var(--gap)));
+        width: var(--margin);
+        text-align: right;
+        top: 1.75rem;
+    }
+
+    #publications h2 {
+        height: 0;
+        margin-bottom: 0 !important;
+        margin-left: calc(-1 * (var(--margin) + var(--gap))) !important;
+        width: var(--margin);
+        text-align: right;
+        position: relative;
+        top: 0.35rem;
+        overflow: visible;
+    }
+
+    .pub-year-label {
+        left: calc(-1 * (var(--margin) + var(--gap)));
+        width: var(--margin);
+    }
+
+    /* one continuous timeline across all years */
+    .pub-years > .pub-year > .pub-list {
+        border-left-color: transparent;
+    }
+
+    .pub-years::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 0.7rem;
+        bottom: 1rem;
+        width: 1px;
+        background: var(--rule);
     }
 }
 
-/* About Me: small paper icon before links to PDFs */
-#aboutme a[href$=".pdf"]::before,
-#aboutme a.pdf-link::before {
-    content: "\f1c1";
-    font-family: "Font Awesome 5 Free";
-    font-weight: 400;
-    font-style: normal;
-    font-size: 0.8em;
-    margin-right: 0.25em;
-    display: inline-block;
+/* ---- About Me: deliberate lede line break on wider screens only ---- */
+@media (max-width: 767px) {
+    .lede-break {
+        display: none;
+    }
 }
 
-/* About Me: project venue links - smaller text, larger icon */
-#aboutme p.project > a[href$=".pdf"] {
-    font-size: 0.85em;
-}
-
-#aboutme p.project > a[href$=".pdf"]::before {
-    font-size: 1.15em;
-    margin-right: 0.3em;
-    vertical-align: -0.05em;
-}
-
-/* About Me: intro PDF link icon spacing */
-#aboutme .aboutme-intro a.pdf-link::before {
-    margin-right: 0.3em;
-    vertical-align: -0.03em;
-}
-
-/* Header: round headshot to the left of the name */
-.header-name {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 1.1rem;
-}
-
-.header-photo {
-    width: 78px;
-    height: 78px;
-    border-radius: 50%;
-    flex: 0 0 auto;
-}
-
+/* ---- Phones ---- */
 @media (max-width: 575px) {
-    .header-name {
-        gap: 0.75rem;
+    body.me {
+        font-size: 1.0625rem;
+    }
+
+    #aboutme .container,
+    #research .container,
+    #publications .container,
+    #contactme .container {
+        padding-left: 0;
+        padding-right: 0;
+    }
+
+    .masthead,
+    .sitenav {
+        width: calc(100% - 30px);
+    }
+
+    .masthead {
+        margin-top: 2.25rem;
+        gap: 0.9rem;
+        align-items: flex-start;
+    }
+
+    .masthead .header-email {
+        flex-basis: 100%;
     }
 
     .header-photo {
@@ -689,14 +840,90 @@ p.project {
         height: 56px;
     }
 
-    .header-name h1 {
-        font-size: 34px;
+    .masthead h1 {
+        font-size: 2rem;
+    }
+
+    .sitenav .nav {
+        flex-wrap: nowrap;
+        justify-content: space-between;
+        gap: 0 0.4rem;
+    }
+
+    .sitenav .nav-item:last-child {
+        margin-left: 0;
+    }
+
+    body.me .sitenav .nav-link {
+        font-size: 0.85rem;
+    }
+
+    .aboutme-lede-text p {
+        font-size: 1.25rem;
+    }
+
+    .project-meta {
+        white-space: normal;
+    }
+
+    details.research-section > summary {
+        padding-right: 1.5rem;
+    }
+
+    details.research-section > summary::before {
+        left: auto;
+        right: 0;
+    }
+
+    #publications ul {
+        padding-left: 1.1rem;
+    }
+
+    .myfooter {
+        width: 100%;
     }
 }
 
-/* About Me: deliberate lede line break on wider screens only */
-@media (max-width: 767px) {
-    .lede-break {
-        display: none;
+/* ---- Small phones: the five tabs still fit on one line ---- */
+@media (max-width: 380px) {
+    body.me .sitenav .nav-link {
+        font-size: 0.78rem;
+    }
+}
+
+@media (max-width: 340px) {
+    body.me .sitenav .nav-link {
+        font-size: 0.72rem;
+    }
+}
+
+/* ---- Dark mode: same system, inverted ink ---- */
+@media (prefers-color-scheme: dark) {
+    :root {
+        --ink: #f1efe9;
+        --text: #d6d4ce;
+        --muted: #9d9b95;
+        --faint: #6f6d68;
+        --rule: #2c2b29;
+        --paper: #161615;
+        --accent: #ff6b4f;
+        --link-line: rgba(255, 107, 79, 0.5);
+    }
+
+    .navshell {
+        background: rgba(22, 22, 21, 0.9);
+    }
+
+    body.me h1, body.me h2, body.me h3, body.me b, body.me strong {
+        color: var(--ink);
+    }
+
+    .header-photo,
+    .pub-cover {
+        filter: brightness(0.92);
+    }
+
+    ::selection {
+        background: rgba(255, 107, 79, 0.28);
     }
 }
