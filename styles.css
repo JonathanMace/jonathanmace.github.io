@@ -306,3 +306,327 @@ body.me .container {
 .distributed-tracing-in-practice-cover {
     width: 60px;
 }
+
+/* Research: narrower reading column */
+.research-detail {
+    max-width: 46rem;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Research: collapsible sections */
+.research-group {
+    margin-top: 2rem;
+}
+
+.research-group-label {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    font-family: proxima-nova, "Proxima Nova", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-size: 13px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: rgba(0, 0, 0, 0.5);
+    padding-bottom: 8px;
+}
+
+.research-group-label .expand-all {
+    text-transform: none;
+    letter-spacing: 0;
+    font-size: 14px;
+}
+
+.research-group .group-intro {
+    margin-bottom: 1rem;
+}
+
+details.research-section {
+    border: 2px solid transparent;
+    border-radius: 6px;
+    margin-bottom: 8px;
+}
+
+details.research-section[open] {
+    border-color: #e8eef6;
+}
+
+details.research-section > summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 14px 1.25rem 12px calc(1.25rem + 1.4em);
+    position: relative;
+    background: #e8eef6;
+    border-radius: 4px;
+    transition: background-color .15s ease-out;
+}
+
+details.research-section[open] > summary {
+    border-radius: 4px 4px 0 0;
+}
+
+details.research-section > summary:hover {
+    background: #dfe7f2;
+}
+
+details.research-section > summary::-webkit-details-marker {
+    display: none;
+}
+
+details.research-section > summary::before {
+    content: "\f054";
+    font-family: "Font Awesome 5 Free";
+    font-weight: 900;
+    position: absolute;
+    left: 1.25rem;
+    top: 20px;
+    font-size: 11px;
+    line-height: 1;
+    color: #57B;
+    transition: transform .15s ease-out;
+}
+
+details.research-section[open] > summary::before {
+    transform: rotate(90deg);
+}
+
+details.research-section > summary h2 {
+    display: inline;
+    margin: 0;
+}
+
+details.research-section > summary:hover h2 {
+    color: #46A;
+}
+
+.summary-teaser {
+    display: block;
+    padding-top: 4px;
+    font-size: 0.9rem;
+    color: rgba(0, 0, 0, 0.55);
+}
+
+details.research-section > .row {
+    padding: 1.25rem 1.25rem 0.75rem calc(1.25rem + 1.4em);
+}
+
+details.research-section > .row p,
+.research-detail > .row p,
+.research-group .group-intro {
+    line-height: 1.65;
+}
+
+/* Research: paper references, set as apparatus in the sans used for headings and nav */
+.related-papers {
+    margin-top: -0.3rem;
+    margin-bottom: 1rem;
+    font-family: proxima-nova, "Proxima Nova", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-size: 0.9rem;
+    line-height: 1.35;
+    border-left: 2px solid #e8eef6;
+    padding-left: 0.8rem;
+}
+
+.related-papers .ref + .ref {
+    margin-top: 0.45rem;
+}
+
+.related-papers .ref-title {
+    font-weight: 500;
+    color: #444;
+}
+
+.related-papers .ref-meta {
+    color: rgba(0, 0, 0, 0.5);
+}
+li > .related-papers {
+    margin-top: 0.5rem;
+    margin-bottom: 0.75rem;
+}
+
+/* Research: topic headings within a section (space above > below, so each binds to its text) */
+.research-section h3.topic {
+    font-family: proxima-nova, "Proxima Nova", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #222;
+    margin-top: 1.75rem;
+    margin-bottom: 0.3rem;
+}
+
+.research-section .col > h3.topic:first-child {
+    margin-top: 0.25rem;
+}
+
+/* Research: phones - drop nested container padding and the title indent */
+@media (max-width: 575px) {
+    #research .container {
+        padding-left: 0;
+        padding-right: 0;
+    }
+
+    details.research-section > summary {
+        padding: 12px 0.9rem 10px 2.1rem;
+    }
+
+    details.research-section > summary::before {
+        left: 0.85rem;
+        top: 18px;
+    }
+
+    details.research-section > .row {
+        padding: 1rem 0.9rem 0.5rem 0.9rem;
+    }
+}
+
+/* About Me: intro, current-work cards, and highlights (styled to match the Research tab) */
+.about-page {
+    max-width: 46rem;
+    margin-left: auto;
+    margin-right: auto;
+    padding-bottom: 2.5rem;
+}
+
+.aboutme-lede {
+    margin-bottom: 1.4rem;
+}
+
+.aboutme-lede-text p {
+    font-size: 1.2rem;
+    line-height: 1.5;
+    text-wrap: pretty;
+    margin-bottom: 1.1rem;
+}
+
+.aboutme-lede-text p:last-child {
+    font-size: 1.08rem;
+    color: #333;
+    margin-bottom: 0;
+}
+.aboutme-intro p {
+    line-height: 1.65;
+}
+
+.header-email {
+    padding-top: 0.3rem;
+    font-size: 0.9rem;
+    color: rgba(0, 0, 0, 0.6);
+}
+
+.about-group {
+    margin-top: 2.25rem;
+}
+
+/* About Me: project highlights - a list of paragraphs, name bolded inline, details trailing in small sans */
+h2.about-heading {
+    font-size: 1.35rem;
+    font-weight: 400;
+    color: #222;
+    margin: 0 0 1rem 0;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid #e8eef6;
+}
+
+p.project {
+    line-height: 1.65;
+    margin-bottom: 0.9rem;
+}
+
+.intro-more {
+    font-family: proxima-nova, "Proxima Nova", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-size: 0.85rem;
+    white-space: nowrap;
+}
+
+.project-meta {
+    font-family: proxima-nova, "Proxima Nova", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-size: 0.85rem;
+    color: rgba(0, 0, 0, 0.5);
+    margin-left: 0.15rem;
+    white-space: nowrap;
+}
+/* About Me: phones - reclaim width from nested containers */
+@media (max-width: 575px) {
+    #aboutme .container {
+        padding-left: 0;
+        padding-right: 0;
+    }
+
+    .aboutme-lede-text p {
+        font-size: 1.05rem;
+    }
+
+    .aboutme-lede-text p:last-child {
+        font-size: 0.97rem;
+    }
+
+    .project-meta {
+        white-space: normal;
+    }
+}
+
+/* About Me: small paper icon before links to PDFs */
+#aboutme a[href$=".pdf"]::before,
+#aboutme a.pdf-link::before {
+    content: "\f1c1";
+    font-family: "Font Awesome 5 Free";
+    font-weight: 400;
+    font-style: normal;
+    font-size: 0.8em;
+    margin-right: 0.25em;
+    display: inline-block;
+}
+
+/* About Me: project venue links - smaller text, larger icon */
+#aboutme p.project > a[href$=".pdf"] {
+    font-size: 0.85em;
+}
+
+#aboutme p.project > a[href$=".pdf"]::before {
+    font-size: 1.15em;
+    margin-right: 0.3em;
+    vertical-align: -0.05em;
+}
+
+/* About Me: intro PDF link icon spacing */
+#aboutme .aboutme-intro a.pdf-link::before {
+    margin-right: 0.3em;
+    vertical-align: -0.03em;
+}
+
+/* Header: round headshot to the left of the name */
+.header-name {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1.1rem;
+}
+
+.header-photo {
+    width: 78px;
+    height: 78px;
+    border-radius: 50%;
+    flex: 0 0 auto;
+}
+
+@media (max-width: 575px) {
+    .header-name {
+        gap: 0.75rem;
+    }
+
+    .header-photo {
+        width: 56px;
+        height: 56px;
+    }
+
+    .header-name h1 {
+        font-size: 34px;
+    }
+}
+
+/* About Me: deliberate lede line break on wider screens only */
+@media (max-width: 767px) {
+    .lede-break {
+        display: none;
+    }
+}

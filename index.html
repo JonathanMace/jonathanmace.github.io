@@ -15,7 +15,7 @@
     <link rel="stylesheet" href="academicons-1.8.6/css/academicons.min.css"/>
 
     <!-- Custom styles -->
-    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="styles.css?v=20261216m">
 </head>
 
 <body class="me">
@@ -25,15 +25,14 @@
 <div class="row">
 <div class="col my-auto">
 <div class="header-name">
+<img class="header-photo" src="photos/me2018-headshot.jpg" alt="Photo of Jonathan Mace"/>
 <h1 style="padding-bottom: 0 !important;">Jonathan Mace</h1>
 </div>
 </div>
 <div class="col-md-auto my-auto personal-details">
-<div style="font-weight: 700">Researcher</div>
+<div style="font-weight: 700">Senior Researcher</div>
 <div>Microsoft Research</div>
-<!-- <div style="padding-top: 0.5rem; font-size: 0.9rem">
-<i class="far fa-envelope fa-md" style="padding-right: 5px"></i>jonathan.c.mace at gmail
-</div> -->
+<div class="header-email"><i class="far fa-envelope" style="padding-right: 5px"></i>jonathanmace at microsoft</div>
 <div style="padding-top: 0.5rem; font-size: 0.9rem">
 <!-- <a href="mace_cv.pdf"><i class="far fa-file-pdf fa-md" style="padding-right: 5px"></i>CV</a> •  -->
 <a href="https://scholar.google.com/citations?user=-j5wb9IAAAAJ"><i class="ai ai-google-scholar ai-lg"></i>Scholar</a> • 
@@ -77,68 +76,41 @@
 <div class="row justify-content-center">
 <div class="col-xl-10">
 
-<div class="container aboutme">
-<div class="row">
-<div class="col-sm-auto order-2">
-<img class="img-fluid macephoto" src="photos/me2018-sm.jpg" alt="Photo of Jonathan Mace"/>
-</div>
-<div class="col-xl order-1">
-<p>I am a researcher in the Systems Research Group at <a href="https://www.microsoft.com/en-us/research/people/jonathanmace/">Microsoft Research</a> in Redmond, WA.</p>
-
-<p>Previously, I was tenure-track faculty at the <a href="https://www.mpi-sws.org/">Max Planck Institute for Software Systems</a> (2018-2022), where I led the Cloud Software Systems group and held a dual appointment at <a href="https://www.uni-saarland.de/">Saarland University</a>.</p>
-
-<p>I received my PhD from <a href="https://cs.brown.edu/people/jcmace">Brown University</a> (2011-2018) under the supervision of <a href="http://cs.brown.edu/~rfonseca/">Rodrigo Fonseca</a>, supported in part by a Facebook PhD Fellowship.</p>
-</div>
+<div class="about-page">
+<div class="aboutme-intro">
+<div class="aboutme-lede">
+<div class="aboutme-lede-text">
+<p>I am a Senior Researcher in the Systems Research Group <br class="lede-break"/>at <a href="https://www.microsoft.com/en-us/research/people/jonathanmace/">Microsoft Research</a> in Redmond,&nbsp;WA.</p>
+<p>These days, I work on AI agent harnesses.</p>
 </div>
 </div>
 
-<div class="container research">
-<h2>Research</h2>
-<hr/>
+<p>For most of 2026, my focus was <a class="pdf-link" href="https://arxiv.org/pdf/2612.20169"><i>Kustodian</i></a>, a system that helps agents make effective use of production-scale telemetry. It's now integrated with three major Azure services.&nbsp;<a class="internal-link intro-more" href="#research-telemetry">more&nbsp;&rarr;</a></p>
+<p>I'm now working on <i>agent-defined harnesses</i>: harnesses that give agents direct control over their inner workings.  Spiritually similar to SDN, the harness exposes a set of flexible mechanisms, while the agents choose and implement policies that use them.  To that end, I've been developing <i>Nessie</i>, an agent-defined harness with a particular focus on context management.&nbsp;<a class="internal-link intro-more" href="#research-harnesses">more&nbsp;&rarr;</a></p>
 
-<div class="row">
-<div class="col">
-<p>My research focuses on designing and building reliable, observable, self-managing cloud systems.  A central goal for me is to make it easier to operate large, complicated software systems, and to understand their behavior at runtime.  Currently I am working at the intersection of observability, semantic modeling, and agentic AI.</p>
+<p>The approach leans on classic systems ideas like separating mechanism from policy, virtual memory, and protocols, which I think gel well with <a href="http://www.incompleteideas.net/IncIdeas/BitterLesson.html">The Bitter Lesson</a>. It's a lot of fun.</p>
 
-</div>
-</div>
+<p>Before joining MSR in 2023, I spent more than a decade on distributed tracing and observability, during my PhD at <a href="https://cs.brown.edu/people/jcmace">Brown</a> and as faculty at <a href="https://www.mpi-sws.org/">MPI-SWS</a>.</p>
+
+<p>TL;DR: I care a lot about reliability, observability, and distributed systems.</p>
 </div>
 
-<div class="container projects">
-<h2>Select Projects</h2>
-<hr/>
-<div class="row">
-<div class="col">
+<div class="about-group">
+<h2 class="about-heading">A few project highlights</h2>
 
-<div class="current-project" style="border-left: 3px solid #3498db; padding: 15px; margin-bottom: 1rem; background:  rgba(52, 152, 219, 0.08);">
-<p style="margin-bottom: 0;"><b><i>Telemeta.</i></b> Large-scale telemetry lacks semantic context: metric names are opaque; table relationships are implicit; tables are overloaded; and data is unnormalized. Making effective use of telemetry requires extensive discovery: understanding where data lives, what form it takes, and what rules apply to extract it. Telemeta extracts and indexes semantic models from metric data - what metrics measure, what columns represent, how tables relate, and hidden assumptions about data formats - to give agents a structured foundation for interpreting telemetry.<br/><span style="padding-top: 7px; display: inline-block;">ℹ️<i> This is an ongoing project I lead at Microsoft.</i></span></p>
-</div>
+<p class="project"><b><i>Nessie</i></b> is an <i>agent-defined harness</i> that exposes mechanisms such as paged memory to let the agent choose its own memory management policy turn by turn.  Nessie is especially well suited to long sessions: agents stay consistent, remember preferences, and don't need workarounds like stashing notes in files. This is ongoing work at Microsoft Research &ndash; feel free to <a class="internal-link" href="#contactme">get in touch</a>!&nbsp;<span class="project-meta"><a class="internal-link" href="#research-harnesses">more&nbsp;&rarr;</a></span></p>
 
-<p><b><i>Hindsight</i></b> is a distributed tracing framework for <i>retroactive sampling</i>, i.e. capturing detailed traces for rare and outlier requests without the data loss of tail sampling-based systems. Hindsight revisits the design assumptions behind tail sampling: we found that the overhead of trace collection is not inherent to tracing itself, but comes primarily from transmitting, indexing, and storing traces. Local capture is cheap. Hindsight exploits this by recording all traces into lightweight local ring buffers and persisting them only when a downstream trigger fires (e.g., an error or SLO violation). The key insight is that you can defer the sampling decision until after you know what matters, as long as local storage is cheap and triggers are fast. We built Hindsight from the ground up; its code is open-sourced (<a href="papers/zhang2023hindsight.pdf">NSDI 2023</a>; <a href="https://gitlab.mpi-sws.org/cld/tracing/hindsight">GitLab</a>).</p>
+<p class="project"><b><i>Kustodian</i></b> (<a href="papers/castanheira2026kustodian.pdf">arXiv 2026</a>) is an agentic pipeline that discovers and documents the semantics of production telemetry, so that agents can query it without misinterpreting it. On production telemetry from three major Azure services, it raised agents' correctness from 27.5% to 82.8%.&nbsp;<span class="project-meta"><a class="internal-link" href="#research-telemetry">more&nbsp;&rarr;</a></span></p>
 
-<p><b><i>Blueprint</i></b> is an extensible compiler and benchmark suite for microservice applications. Experimenting with end-to-end ideas in microservices requires changing scaffolding across many services - a tedious, time-consuming task. Blueprint separates workflow logic from infrastructure choices, letting researchers swap RPC frameworks, enable tracing, or add replication with a few lines of config rather than hundreds of lines of code (<a href="papers/anand2023blueprint.pdf">SOSP 2023</a>; <a href="https://github.com/Blueprint-uServices/blueprint">GitHub</a>).</p>
+<p class="project"><b><i>AIOpsLab</i></b> (<a href="papers/chen2025aiopslab.pdf">MLSys 2025</a>) is a framework for evaluating AI agents on live microservice deployments with injected faults.&nbsp;<span class="project-meta"><a class="internal-link" href="#research-cloudops">more&nbsp;&rarr;</a></span></p>
 
-<p><b><i>Clockwork</i></b> is a DNN serving system designed for predictable performance. By eliminating sources of variability and centralizing scheduling and admission control, Clockwork achieves extremely tight tail latency. It received the Distinguished Artifact Award at OSDI 2020, and its code is open-sourced (<a href="papers/gujarati2020serving.pdf">OSDI 2020</a>; <a href="https://gitlab.mpi-sws.org/cld/ml/clockwork">GitLab</a>).</p>
+<p class="project"><b><i>Blueprint</i></b> (<a href="papers/anand2023blueprint.pdf">SOSP 2023</a>) is a compiler for microservice applications that lets you swap out fundamental pieces &ndash; RPC frameworks, tracing, replication &ndash; with a few lines of config.&nbsp;<span class="project-meta"><a class="internal-link" href="#research-building">more&nbsp;&rarr;</a></span></p>
 
-<p><b><i>Pivot Tracing</i></b> is a cross-component monitoring framework for distributed systems. Filtering or aggregating metrics across component boundaries requires associating events in one location with shared keys from another.  To address this, Pivot Tracing propagates tuples/tags to enable such queries without per-query instrumentation.  Pivot Tracing does this with a novel <i>baggage</i> abstraction for general-purpose context propagation. Baggage acts as a narrow waist for cross-cutting tools: many tools share <i>how</i> they propagate context but differ in <i>what</i> they carry and how they interpret it. Pivot Tracing received the Best Paper Award at <a href="papers/mace2015pivot.pdf">SOSP 2015</a>; code is on <a href="http://brownsys.github.io/tracing-framework/">GitHub</a>.  Today, baggage is part of the <a href="https://opentelemetry.io/docs/concepts/signals/baggage/"><i class="fas fa-external-link-alt fa-xs"></i> OpenTelemetry</a> standard.</p>
-</div>
-</div>
-</div>
+<p class="project"><b><i>Hindsight</i></b> (<a href="papers/zhang2023hindsight.pdf">NSDI 2023</a>) is a high-performance distributed tracing system built around a funky abstraction, <i>retroactive sampling</i>: record everything cheaply, and decide what to keep after the fact.&nbsp;<span class="project-meta"><a class="internal-link" href="#research-sampling">more&nbsp;&rarr;</a></span></p>
 
-<div class="container researchoverview">
-<h2>Software</h2>
-<hr/>
+<p class="project"><b><i>Clockwork</i></b> (<a href="papers/gujarati2020serving.pdf">OSDI 2020</a>) is a DNN serving system that tightly controls scheduling and execution, so request latencies are <i>super</i> predictable.&nbsp;<span class="project-meta"><a class="internal-link" href="#research-serving">more&nbsp;&rarr;</a></span></p>
 
-<div class="row">
-<div class="col">
-<p>Research projects and code are scattered across a few locations:</p>
-<ul>
-<li><a href="https://github.com/JonathanMace">github.com/JonathanMace</a> (personal projects)</li>
-<li><a href="https://gitlab.mpi-sws.org/cld">gitlab.mpi-sws.org/cld</a> (MPI-SWS projects)</li>
-<li><a href="https://github.com/brownsys">github.com/brownsys</a> (Brown University projects)</li>
-<li><a href="https://github.com/tracingplane">github.com/tracingplane</a> (Brown University projects)</li>
-</ul>
-</div>
+<p class="project"><b><i>Pivot Tracing</i></b> (<a href="papers/mace2015pivot.pdf">SOSP 2015</a>) is a tracing framework that introduced <i>baggage</i>, a general-purpose way to pass context along with requests, which is now part of the <a href="https://opentelemetry.io/docs/concepts/signals/baggage/">OpenTelemetry</a> standard.&nbsp;<span class="project-meta"><a class="internal-link" href="#research-tracing">more&nbsp;&rarr;</a></span></p>
 </div>
 </div>
 
@@ -157,24 +129,6 @@
 </div>
 -->
 
-<!-- Awards Section (commented out)
-<div class="container awards">
-<h2>Awards</h2>
-<hr/>
-
-<div class="row">
-<div class="col">
-<ul class="awardslist">
-<li><b>2020/11</b> Distinguished Artifact Award at OSDI 2020, for <a href="papers/gujarati2020serving.pdf">Serving DNNs like Clockwork: Performance Predictability from the Bottom Up</a>.</li>
-<li><b>2020/02</b> Finalist for the Facebook ML Systems research award, for our work on DNN serving. <a href="https://research.fb.com/blog/2020/02/announcing-the-winners-of-the-systems-for-machine-learning-rfp/"><i style="font-size: 10px; vertical-align: top" class="fas fa-external-link-alt"></i></a></li>
-<li><b>2018/10</b> Honorable Mention for the 2018 Dennis M. Ritchie Doctoral Dissertation Award, for my thesis <a href="papers/mace_phd_thesis.pdf">A Universal Architecture for Cross-Cutting Tools in Distributed Systems</a>.</li>
-<li><b>2016/09</b> <a href="https://research.fb.com/fellows/mace-jonathan/">Facebook PhD Fellowship</a> in Distributed Systems (2016-2018).</li>
-<li><b>2015/10</b> Best Paper Award at SOSP 2015, for <a href="papers/mace2015pivot.pdf">Pivot Tracing: Dynamic Causal Monitoring for Distributed Systems</a>.</li>
-</ul>
-</div>
-</div>
-</div>
--->
 </div>
 </div>
 </div>
@@ -190,126 +144,292 @@
 
 <div class="row">
 <div class="col">
-<p>My work is first and foremost motivated by the scale and complexity of large, modern cloud and internet applications, and the difficulty of achieving end-to-end reliability.</p>
+<p>How do we know what large, complex computer systems do when we run them?  How do we observe and understand their emergent behavior?  What can we do to get the behavior we want and prevent the behavior we don't?</p>
 
-<p>The perspective I've always been drawn to is that of <b>end-to-end behavior</b>: requests in distributed systems traverse machines, processes, queues, and backends, and a failure at any point can cascade into end-to-end impact. How do we observe, and ultimately improve, end-to-end behavior in such systems? Much of my work has orbited distributed tracing, touching topics both direct (e.g., tracing mechanisms) and indirect (e.g., downstream tasks like root-cause analysis).</p>
-
-<p>Beyond tracing, my research more broadly asks how to achieve end-to-end reliability, robustness, and performance by design. Over the years I've built systems exploring abstractions and design principles for, e.g., multi-tenant isolation, predictable performance, and causal consistency. And of course, as often happens in systems research, resource management and scheduling keep resurfacing again and again!</p>
+<p>These questions have drawn me to distributed and cloud systems.  My research has touched on observability, full-stack system design, and end-to-end resource management. In the AI era, agents have opened up a host of new systems problems, and offered new solutions to old ones.</p>
 </div>
 </div>
 
-<h2>Distributed Tracing</h2>
-<hr/>
+<div class="research-group" id="research-current">
+<div class="research-group-label"><span>Current work</span><a href="#" class="expand-all">Expand all</a></div>
 
+<p class="group-intro">My current focus is <b>AI agents</b> and the harnesses they run in. Agents are increasingly part of how cloud systems are designed, built, and operated.</p>
+
+<details class="research-section" id="research-harnesses">
+<summary><h2>Agent-Defined Harnesses</h2><span class="summary-teaser">Harnesses provide the mechanisms, agents provide the policies</span></summary>
+<div class="row">
+<div class="col">
+
+<p>I lead <b>Nessie</b> at Microsoft Research, which explores the idea of <i>agent-defined harnesses</i>. We view the harness as a <i>control plane</i> that makes decisions throughout an agent's lifecycle: what context gets sent each turn, how tool calls are configured and routed, and which policies apply for things like access control and output validation. Today's harnesses make these decisions as black boxes, and the agent has no say in them. Systems have long benefited from exposing mechanisms rather than hard-coding policies and heuristics, and we think the same is true for agent harnesses. Nessie asks how much of the harness's control plane we can hand over to the agent itself. The project grew out of lessons learned while developing Kustodian (below): we kept running into the limits of existing harnesses, and ended up prototyping our own.</p>
+
+<p>Context management is the clearest example. Most harnesses represent context as an append-only log of messages, and hard-code the policy for managing it: when the log fills up, the harness triggers compaction, forcing the agent to summarize the conversation, and replaces the log with that summary. The agent's only lever is what goes into the summary. Over very long sessions, repeated compactions let inconsistencies creep in and established conventions get forgotten. Workarounds like externalizing notes to files or knowledge graphs are opt-in and brittle.</p>
+
+<p>Hard-coded policies were a reasonable default when models were weaker. Today's models have outgrown them: one-size-fits-all policies like this may now do more harm than good &ndash; it's the <a href="http://www.incompleteideas.net/IncIdeas/BitterLesson.html">Bitter Lesson</a>, applied to harnesses. If the agent sets its own context policy, it can do so in a task- and setting-specific way. If it manages context effectively, it can stay coherent over much longer tasks. And if it keeps its context small, model calls get cheaper and faster.</p>
+
+<p>For context management, we're therefore asking what mechanisms the harness should expose so that the agent can set its own policy. Unlike most work on agent memory, which adds tools or stores on top of the harness, our work entails changing how the control plane itself represents context across turns &ndash; no more append-only log. Instead, we've designed an abstraction analogous to virtual memory. The harness provides the mechanism: a large space of addressable pages, from which it renders a small working set into the agent's context each turn. The agent sets the policy through an explicit memory protocol: where its outputs go, what stays in view, and when to summarize, archive, or reorganize pages. Done well, the agent works as if its memory were effectively unbounded.</p>
+
+<p>We're building this as <b>NessDK</b>, a general-purpose <i>agent-defined harness</i>, with Nessie implemented as an interactive coding agent (like Claude Code) on top of it. So far, agents readily understand these mechanisms, but don't yet have good policies for using them without explicit guidance (hopefully the Bitter Lesson catches up with us on that eventually). Nessie also gives us a foundation for multi-agent interaction: once agents share a context address space, coordinating them becomes a classic concurrency problem, where we can specify and implement memory consistency semantics and concurrency control &ndash; which is pretty cool.</p>
+
+<div class="related-papers">
+<div class="ref"><span class="ref-title">Kustodian: Discovering Cloud Telemetry Semantics for Agentic Querying</span><br/><span class="ref-meta">arXiv 2026 &middot; <a href="papers/castanheira2026kustodian.pdf">PDF</a></span></div>
+</div>
+</div>
+</div>
+</details>
+
+<details class="research-section" id="research-telemetry">
+<summary><h2>Telemetry for Agents</h2><span class="summary-teaser">Discovering and documenting telemetry semantics</span></summary>
+<div class="row">
+<div class="col">
+<p><b>Kustodian</b> is a system I built at Microsoft to help agents query production telemetry correctly. Telemetry used to be read mostly by people and dashboards; increasingly, it's read by agents. In Azure App Service, for example, agents now write 78% of telemetry queries outside of dashboards and automation (as of September 2026). But they frequently get those queries wrong.</p>
+
+<p>The root problem is that telemetry is very close to raw data. There's little standardization of what to record, how, or when, and every service is different. Tables tell you column names and data types, but not what the data means; engineers &ndash; and increasingly, agents &ndash; are left to work that out for themselves.</p>
+
+<p>Agents do their best at query time: they sample values, calculate statistics, pattern-match, and often settle on the first plausible interpretation. When they guess wrong, nothing signals the mistake: the query runs fine and returns a reasonable-looking, but wrong, answer. Better models don't make this go away, because there's an inherent tension between exploring the data and answering quickly.</p>
+
+<p>Kustodian does this exploration ahead of time, using agents to work out what each table means from the service's source code, documentation, query logs, and the data itself. Getting agents to do this well turned out to be largely a harness problem: left alone, they improvise poor investigation strategies and stop too early, so Kustodian guides them and tracks their progress. What they learn goes into a knowledge graph that any agent can consult before it queries &ndash; in effect, the documentation the telemetry never had.</p>
+
+<p>On operational questions from three Azure services, agents went from 27.5% to 82.8% correct with Kustodian. They also answered faster and put about 11&times; less load on the database, since they no longer had to explore the data first. Kustodian is in production use in Azure, and we're continuing to develop it.</p>
+
+<div class="related-papers">
+<div class="ref"><span class="ref-title">Kustodian: Discovering Cloud Telemetry Semantics for Agentic Querying</span><br/><span class="ref-meta">arXiv 2026 &middot; <a href="papers/castanheira2026kustodian.pdf">PDF</a></span></div>
+</div>
+</div>
+</div>
+</details>
+
+</div>
+
+<div class="research-group" id="research-systems">
+<div class="research-group-label"><span>AI and Systems</span><a href="#" class="expand-all">Expand all</a></div>
+
+<p class="group-intro">Much of my research over the years has looked at how to build and operate systems that are reliable and performant by design.  More recently that's extended to asking how AI can help.</p>
+
+<details class="research-section" id="research-building">
+<summary><h2>Building Cloud Systems</h2><span class="summary-teaser">Abstractions for easily building and configuring microservices</span></summary>
+<div class="row">
+<div class="col">
+<p>This thread of my work asks whether we can build cloud applications from higher-level specifications.</p>
+
+<h3 class="topic">Microservices for research</h3>
+<p>Trying out an end-to-end idea, such as a new overload-control mechanism or circuit breakers, usually means retrofitting it across every service in a microservice application &ndash; tedious enough that it's hard to experiment and find out which mechanisms actually work. Blueprint makes this easy. Its key idea is a small set of abstractions that separate application logic from cross-cutting infrastructure concerns &ndash; RPC frameworks, tracing, replication &ndash; so changing any of them takes a few lines of specification rather than hundreds of lines of code. We originally built Blueprint to streamline our own research on microservices, but its abstractions turned out to be a good foundation for having LLMs design and build systems.</p>
+<div class="related-papers">
+<div class="ref"><span class="ref-title">Blueprint: A Toolchain for Highly-Reconfigurable Microservice Applications</span><br/><span class="ref-meta">SOSP 2023 &middot; <a href="papers/anand2023blueprint.pdf">PDF</a> &middot; <a href="https://github.com/Blueprint-uServices/blueprint">GitHub</a></span></div>
+</div>
+
+<h3 class="topic">Intent-based system design</h3>
+<p>Because Blueprint keeps those cross-cutting concerns out of application code, agents can design and modify systems without revisiting them at the code level. Cerulean builds on this: given functional and behavioral requirements, it generates a microservice system step by step, from high-level design down to code, validating the output at each level. We also wrote up the broader vision: a high-level <i>intent</i> that captures what a system should do and how it should behave, from which its design, implementation, operation, and evolution can be automated.</p>
+<div class="related-papers">
+<div class="ref"><span class="ref-title">Automated Service Design with Cerulean</span><br/><span class="ref-meta">AIOps 2025 &middot; <a href="papers/anand2025automated.pdf">PDF</a></span></div>
+<div class="ref"><span class="ref-title">Intent-based System Design and Operation</span><br/><span class="ref-meta">PACMI 2025 &middot; <a href="papers/anand2025intent.pdf">PDF</a></span></div>
+</div>
+</div>
+</div>
+</details>
+
+<details class="research-section" id="research-cloudops">
+<summary><h2>AI for Systems</h2><span class="summary-teaser">Using AI to operate cloud systems</span></summary>
+<div class="row">
+<div class="col">
+<p>At Microsoft, I've also worked on several projects asking how models and agents can help operate cloud systems: what representations and interfaces let them make use of telemetry and other operational data, and how we should evaluate them.</p>
+
+
+
+<h3 class="topic">AIOps benchmarking</h3>
+<p>Evaluating agents on cloud operations needs realistic, controlled environments. We laid out what such a framework needs, then built AIOpsLab: it deploys live microservice applications, injects faults, and gives agents a controlled interface for observing and acting on the system, across detection, localization, root-cause analysis, and mitigation.</p>
+<div class="related-papers">
+<div class="ref"><span class="ref-title">Building AI Agents for Autonomous Clouds: Challenges and Design Principles</span><br/><span class="ref-meta">SoCC 2024 &middot; <a href="papers/shetty2024building.pdf">PDF</a></span></div>
+<div class="ref"><span class="ref-title">AIOpsLab: A Holistic Framework for Evaluating AI Agents for Enabling Autonomous Cloud</span><br/><span class="ref-meta">MLSys 2025 &middot; <a href="papers/chen2025aiopslab.pdf">PDF</a> &middot; <a href="https://github.com/microsoft/AIOpsLab">GitHub</a></span></div>
+</div>
+
+<h3 class="topic">Retry bugs</h3>
+<p>Retry logic is notoriously hard to test and frequently breaks in production. We combined LLMs with static analysis and fault injection to automatically detect retry bugs, finding over 100 previously unknown issues across major distributed systems.</p>
+<div class="related-papers">
+<div class="ref"><span class="ref-title">If At First You Don't Succeed, Try, Try, Again...? Insights and LLM-informed Tooling for Detecting Retry Bugs in Software Systems</span><br/><span class="ref-meta">SOSP 2024 &middot; <a href="papers/stoica2024retry.pdf">PDF</a> &middot; <a href="https://github.com/bastoica/wasabi">GitHub</a></span></div></div>
+
+<h3 class="topic">Causal discovery</h3>
+<p>Causal reasoning is a powerful tool for root-cause analysis, but it needs a causal graph, and building one is tedious by hand and hard to learn from cloud telemetry, where incidents are rare and heterogeneous. In Atlas, we sidestepped this by having LLM agents extract the causal graph from system documentation instead: each agent interprets a component's description, and together they identify pairwise causal relationships.</p>
+<div class="related-papers">
+<div class="ref"><span class="ref-title">Cloud Atlas: Efficient Fault Localization for Cloud Systems using Language Models and Causal Insight</span><br/><span class="ref-meta">arXiv 2024 &middot; <a href="papers/xie2024cloud.pdf">PDF</a></span></div>
+</div>
+
+
+<h3 class="topic">Time-series anomaly detection</h3>
+<p>Black-box anomaly detectors are hard to inspect, and hard to trust. Argos has LLM agents derive alerting rules from production metrics as ordinary Python programs, which engineers can read and review before deploying them.</p>
+<div class="related-papers">
+<div class="ref"><span class="ref-title">Argos: Agentic Time-Series Anomaly Detection with Autonomous Rule Generation via Large Language Models</span><br/><span class="ref-meta">arXiv 2025 &middot; <a href="papers/gu2025argos.pdf">PDF</a> &middot; <a href="https://github.com/microsoft/argos">GitHub</a></span></div>
+</div>
+</div>
+</div>
+</details>
+
+<details class="research-section" id="research-serving">
+<summary><h2>Performance and Resource Management</h2><span class="summary-teaser">DNN serving and managing resources in multi-tenant systems</span></summary>
+<div class="row">
+<div class="col">
+<p>Observability helps us understand what a system is doing; it's only natural to then want to control it: to make its performance predictable, and to share its resources fairly.</p>
+
+<h3 class="topic">Performance predictability</h3>
+<p>Clockwork is a multi-tenant DNN serving system built around one question: could tail latency be eliminated, rather than merely tolerated? DNN inference turns out to have predictable execution times, so if you consolidate all scheduling choices centrally and treat any timing deviation as an error, you can meet latency targets for almost every request. We built Clockwork from the ground up and open-sourced it; it received the Distinguished Artifact Award at OSDI 2020.</p>
+<div class="related-papers">
+<div class="ref"><span class="ref-title">Serving DNNs like Clockwork: Performance Predictability from the Bottom Up</span><br/><span class="ref-meta">OSDI 2020 &middot; <a href="papers/gujarati2020serving.pdf">PDF</a> &middot; <a href="https://github.com/JonathanMace/clockwork">GitHub</a></span></div>
+</div>
+
+<h3 class="topic">Resource management</h3>
+<p>Sharing resources fairly without sacrificing utilization is hard, especially when request costs vary widely and are unknown at schedule time. Retro and 2DFQ, both done with Microsoft Research and Azure Storage, tackled multi-tenant performance isolation at two levels: Retro across the components of a distributed system, and 2DFQ within a single process's thread pools.</p>
+<div class="related-papers">
+<div class="ref"><span class="ref-title">Retro: Targeted Resource Management in Multi-Tenant Distributed Systems</span><br/><span class="ref-meta">NSDI 2015 &middot; <a href="papers/mace2015retro.pdf">PDF</a> &middot; <a href="https://github.com/brownsys/tracing-framework/tree/master/retro">GitHub</a></span></div>
+<div class="ref"><span class="ref-title">2DFQ: Two-Dimensional Fair Queuing for Multi-Tenant Cloud Services</span><br/><span class="ref-meta">SIGCOMM 2016 &middot; <a href="papers/mace20162dfq.pdf">PDF</a></span></div>
+</div>
+</div>
+</div>
+</details>
+
+</div>
+
+<div class="research-group" id="research-observability">
+<div class="research-group-label"><span>Observability</span><a href="#" class="expand-all">Expand all</a></div>
+
+<p class="group-intro">I've made foundational contributions to distributed tracing, with work covering the whole pipeline, from instrumentation and context propagation, to collection and sampling, to analysis and other downstream use cases. Beyond tracing, my work developed the more general notion of <i>cross-cutting tools</i> &ndash; tools that perform some end-to-end task across all components of a system at runtime.</p>
+
+<details class="research-section" id="research-tracing">
+<summary><h2>Distributed Tracing</h2><span class="summary-teaser">Tracing request flows end-to-end across components</span></summary>
 <div class="row">
 <div class="col">
 <p>A few highlights from my work on distributed tracing:</p>
 
-<ul>
-<li><b>Standards.</b> From around 2015 I worked with the Distributed Tracing Working Group to help initiate the OpenTracing standard; I later served on its Industrial Advisory Board. OpenTracing has since become the tracing arm of OpenTelemetry. That experience fed into <i>Distributed Tracing in Practice</i> (<a href="https://www.oreilly.com/library/view/distributed-tracing-in/9781492056621/"><i class="fas fa-external-link-alt fa-xs"></i> O'Reilly, 2020</a>), co-authored with colleagues from Lightstep.</li>
-
-<li><b>Baggage.</b> In Pivot Tracing I proposed <i>baggage</i>, a general-purpose context propagation mechanism (<a href="papers/mace2015pivot.pdf">SOSP 2015</a>, Best Paper Award). Baggage acts as a narrow waist for cross-cutting tools: many tools share <i>how</i> they propagate context but differ in <i>what</i> they carry and how they interpret it. After Pivot Tracing I refined the design and explored additional use cases in a follow-up paper (<a href="papers/mace2018universal.pdf">EuroSys 2018</a>) and in my PhD thesis, which received the Honorable Mention for the 2018 Dennis Ritchie Thesis award. Several subsequent projects have built on this substrate (see below). Today, baggage is part of <a href="https://opentelemetry.io/docs/concepts/signals/baggage/"><i class="fas fa-external-link-alt fa-xs"></i> OpenTelemetry's trace context</a>.</li>
-
-<li><b>Tracing at Facebook.</b> During my PhD I spent time working at Facebook on Canopy, their end-to-end performance tracing and analysis system (<a href="papers/kaldor2017canopy.pdf">SOSP 2017</a>). Canopy juxtaposes with other distributed tracing work in interesting ways: Canopy collected on the order of a billion traces per day, and at that scale, semantic heterogeneity became a first-order design concern: engineers instrument in different ways, and the pipeline still has to unify those choices end-to-end, including trace-derived aggregates.</li>
-
-<li><b>Consuming Traces.</b> Most tracing research (including my own) focuses on capture mechanisms; what happens after traces land is often an afterthought. To better understand practitioners' actual workflows, we interviewed engineers about challenges and use-cases (<a href="papers/davidson2023qualitative.pdf">IEEE TVCG 2023</a>). This followed from work where we found that systems researchers frequently omit or elide user-facing concerns when designing systems (<a href="papers/davidson2022visualization.pdf">SoCC 2022</a>).</li>
-</ul>
-</div>
+<h3 class="topic">Standards</h3>
+<p>From around 2015 I worked with the Distributed Tracing Working Group to help initiate the OpenTracing standard; I later served on its Industrial Advisory Board. OpenTracing has since become the tracing arm of OpenTelemetry. That experience fed into <i>Distributed Tracing in Practice</i> (<a href="https://www.oreilly.com/library/view/distributed-tracing-in/9781492056621/"><i class="fas fa-external-link-alt fa-xs"></i> O'Reilly, 2020</a>), a practitioner's guide co-authored with colleagues from Lightstep.</p>
+<div class="related-papers">
+<div class="ref"><span class="ref-title">Distributed Tracing in Practice</span><br/><span class="ref-meta">O'Reilly, 2020</span></div>
 </div>
 
-<h2>Cross-Cutting Tools</h2>
-<hr/>
+<h3 class="topic">Baggage</h3>
+<p>In Pivot Tracing, which received the Best Paper Award at SOSP 2015, I proposed <i>baggage</i>, a general-purpose context propagation mechanism. Baggage acts as a narrow waist for cross-cutting tools: many tools share <i>how</i> they propagate context but differ in <i>what</i> they carry and how they interpret it. After Pivot Tracing I generalized the design as the Tracing Plane, and explored further use cases in my PhD thesis, which received the Honorable Mention for the 2018 Dennis M. Ritchie Doctoral Dissertation Award. Several subsequent projects have built on this substrate (see below). Today, baggage is part of <a href="https://opentelemetry.io/docs/concepts/signals/baggage/"><i class="fas fa-external-link-alt fa-xs"></i> OpenTelemetry's trace context</a>.</p>
+<div class="related-papers">
+<div class="ref"><span class="ref-title">Pivot Tracing: Dynamic Causal Monitoring for Distributed Systems</span><br/><span class="ref-meta">SOSP 2015 &middot; <a href="papers/mace2015pivot.pdf">PDF</a> &middot; <a href="https://github.com/brownsys/tracing-framework/tree/master/pivottracing">GitHub</a></span></div>
+<div class="ref"><span class="ref-title">Universal Context Propagation for Distributed System Instrumentation</span><br/><span class="ref-meta">EuroSys 2018 &middot; <a href="papers/mace2018universal.pdf">PDF</a> &middot; <a href="https://github.com/tracingplane">GitHub</a></span></div>
+<div class="ref"><span class="ref-title">A Universal Architecture for Cross-Cutting Tools in Distributed Systems</span><br/><span class="ref-meta">Jonathan Mace, Ph.D. Thesis, Brown University, 2018 &middot; <a href="papers/mace_phd_thesis.pdf">PDF</a></span></div>
+</div>
 
+<h3 class="topic">Tracing at Facebook</h3>
+<p>During my PhD I spent time at Facebook working on Canopy, their end-to-end performance tracing and analysis system. Canopy differs from most tracing work in its scale: it collected on the order of a billion traces per day. At that scale, semantic heterogeneity became a first-order concern, since engineers instrument in different ways and the pipeline still has to unify those choices end to end, including trace-derived aggregates.</p>
+<div class="related-papers">
+<div class="ref"><span class="ref-title">Canopy: An End-to-End Performance Tracing And Analysis System</span><br/><span class="ref-meta">SOSP 2017 &middot; <a href="papers/kaldor2017canopy.pdf">PDF</a></span></div>
+</div>
+
+<h3 class="topic">Consuming traces</h3>
+<p>Most tracing research (including my own) focuses on capture mechanisms; what happens after traces land is often an afterthought. To better understand practitioners' actual workflows, we interviewed engineers about challenges and use-cases. This followed from work where we found that systems researchers frequently omit user-facing concerns when designing systems.</p>
+<div class="related-papers">
+<div class="ref"><span class="ref-title">A Qualitative Interview Study of Distributed Tracing Visualisation: A Characterisation of Challenges and Opportunities</span><br/><span class="ref-meta">IEEE TVCG 2023 &middot; <a href="papers/davidson2023qualitative.pdf">PDF</a></span></div>
+<div class="ref"><span class="ref-title">See it to Believe it? The Role of Visualisation in Systems Research</span><br/><span class="ref-meta">SoCC 2022 &middot; <a href="papers/davidson2022visualization.pdf">PDF</a> &middot; <a href="https://github.com/JonathanMace/sysviz">Data</a></span></div>
+</div>
+
+<h3 class="topic">Creating systems from traces</h3>
+<p>Traces capture rich detail about the end-to-end flow of executions in large services, and companies are often willing to release trace datasets even when they can't release code. Researchers, meanwhile, need realistic, large-scale systems to evaluate their ideas. Palette turns distributed traces into runnable microservice systems: it infers the system's structure from the traces, lets you decide how to realize it (for example, how far to scale it down), and uses graphical causal models to compile the result into an application that behaves like the original.</p>
+<div class="related-papers">
+<div class="ref"><span class="ref-title">Generating Representative Macrobenchmark Microservice Systems from Distributed Traces with Palette</span><br/><span class="ref-meta">APSys 2025 &middot; <a href="papers/anand2025generating.pdf">PDF</a> &middot; <a href="https://github.com/Blueprint-uServices/palette">GitHub</a></span></div>
+<div class="ref"><span class="ref-title">Generating Representative Microservice Benchmarks with Palette</span><br/><span class="ref-meta">arXiv 2026 &middot; <a href="papers/lodhi2026generating.pdf">PDF</a> &middot; <a href="https://github.com/Blueprint-uServices/palette">GitHub</a></span></div>
+</div>
+</div>
+</div>
+</details>
+
+<details class="research-section" id="research-crosscutting">
+<summary><h2>Cross-Cutting Tools</h2><span class="summary-teaser">Generalizing context propagation beyond distributed tracing</span></summary>
 <div class="row">
 <div class="col">
-<p>A recurring theme in my work is <b>cross-cutting tools</b>: tools that need to span components and layers because the property they measure or enforce is end-to-end. Tracing is one instance, but the same pattern shows up elsewhere, such as:</p>
+<p>Tracing is just one example of a <i>cross-cutting tool</i>: a tool that needs to co-ordinate across components and layers of the system because it cares about measuring or enforcing some end-to-end property.</p>
 
-<ul>
-<li><b>Resource Management.</b> Multi-tenant isolation requires coordinating resource policies across distributed components, but scheduling decisions are local. Retro propagated tenant IDs in-band so that each component could enforce per-tenant limits consistently (<a href="papers/mace2015retro.pdf">NSDI 2015</a>).</li>
-
-<li><b>Cross-Component Metrics.</b> Filtering or aggregating metrics across component boundaries requires associating events with shared keys. Pivot Tracing propagated tuples/tags to enable such queries without per-query instrumentation (<a href="papers/mace2015pivot.pdf">SOSP 2015</a>).</li>
-
-<li><b>Cross-Service Causal Consistency.</b> Independent backends can violate causal ordering even when each is internally consistent. Antipode propagated lineage-style context with requests to enforce a causal consistency model across services (<a href="papers/loff2023antipode.pdf">SOSP 2023</a>).</li>
-
-<li><b>Critical-Path Analysis.</b> Identifying the critical path of a distributed request requires propagating slack and timing measurements online. CPath does this; I co-advised the project, which formed the basis of George Sun's MSc thesis (<a href="resources/sun2016general.pdf">PDF</a>).</li>
-</ul>
-
-<p>Across these projects, Baggage serves as shared propagation infrastructure. It does not eliminate deployment effort, but it concentrates that effort into a reusable mechanism rather than repeating it for each tool.</p>
-</div>
+<h3 class="topic">Resource management</h3>
+<p>Multi-tenant isolation requires coordinating resource policies across distributed components, but scheduling decisions are local. Retro propagated tenant IDs in-band so that each component could enforce per-tenant limits consistently.</p>
+<div class="related-papers">
+<div class="ref"><span class="ref-title">Retro: Targeted Resource Management in Multi-Tenant Distributed Systems</span><br/><span class="ref-meta">NSDI 2015 &middot; <a href="papers/mace2015retro.pdf">PDF</a> &middot; <a href="https://github.com/brownsys/tracing-framework/tree/master/retro">GitHub</a></span></div>
 </div>
 
-<h2>Tracing Instrumentation</h2>
-<hr/>
+<h3 class="topic">Cross-component metrics</h3>
+<p>Filtering or aggregating metrics across component boundaries requires associating events with shared keys. Pivot Tracing propagated tags to enable such queries without per-query instrumentation.</p>
+<div class="related-papers">
+<div class="ref"><span class="ref-title">Pivot Tracing: Dynamic Causal Monitoring for Distributed Systems</span><br/><span class="ref-meta">SOSP 2015 &middot; <a href="papers/mace2015pivot.pdf">PDF</a> &middot; <a href="https://github.com/brownsys/tracing-framework/tree/master/pivottracing">GitHub</a></span></div>
+</div>
 
+<h3 class="topic">Cross-service causal consistency</h3>
+<p>Independent backends can violate causal ordering even when each is internally consistent. Antipode propagated lineage-style context with requests to enforce a causal consistency model across services.</p>
+<div class="related-papers">
+<div class="ref"><span class="ref-title">Antipode: Enforcing Cross-Service Causal Consistency in Distributed Applications</span><br/><span class="ref-meta">SOSP 2023 &middot; <a href="papers/loff2023antipode.pdf">PDF</a> &middot; <a href="https://github.com/Antipode-SOSP23">GitHub</a></span></div>
+</div>
+
+<h3 class="topic">Critical-path analysis</h3>
+<p>Identifying the critical path of a distributed request requires propagating slack and timing measurements online. CPath does this; I co-advised the project, which formed the basis of George Sun's MSc thesis.</p>
+<div class="related-papers">
+<div class="ref"><span class="ref-title">General Baggage Model for End-to-End Tracing and Its Application on Critical Path Analysis</span><br/><span class="ref-meta">George Sun, Masters Thesis, Brown University, 2016 &middot; <a href="resources/sun2016general.pdf">PDF</a></span></div>
+</div>
+
+<p>Across these projects, <i>baggage</i> serves as shared propagation infrastructure. It doesn't eliminate deployment effort, but it concentrates that effort into a reusable mechanism rather than repeating it for each tool.</p>
+<div class="related-papers">
+<div class="ref"><span class="ref-title">Universal Context Propagation for Distributed System Instrumentation</span><br/><span class="ref-meta">EuroSys 2018 &middot; <a href="papers/mace2018universal.pdf">PDF</a> &middot; <a href="https://github.com/tracingplane">GitHub</a></span></div>
+</div>
+</div>
+</div>
+</details>
+
+<details class="research-section" id="research-instrumentation">
+<summary><h2>Tracing Instrumentation</h2><span class="summary-teaser">Instrumenting systems for context propagation</span></summary>
 <div class="row">
 <div class="col">
-<p>Instrumentation is the unglamorous bottleneck of tracing. I have instrumented many systems for context propagation - Hadoop, HDFS, Spark, HBase, microbenchmarks, and <a href="https://gitlab.mpi-sws.org/cld/systems">more</a> - and that hands-on work shaped much of my understanding of what is realistic to expect from engineers.</p>
+<p>Instrumentation is the unglamorous bottleneck of tracing. I have instrumented many systems for context propagation &ndash; Hadoop, HDFS, Spark, HBase, microbenchmarks, and <a href="https://gitlab.mpi-sws.org/cld/systems">more</a> &ndash; and that hands-on work shaped much of my understanding of what is realistic to expect from engineers.</p>
 
 <ul>
 <li>During Retro and Pivot Tracing, I developed aspect-oriented techniques for automatic instrumentation of Java codebases. The approach was not exhaustive but covered common patterns effectively and provided a starting point for manual refinement (<a href="https://github.com/brownsys/tracing-framework">code</a>).</li>
 
-<li>Ironically, the very first iteration of Baggage was to enable Retro, so I could iterate on context-propagation ideas without having to re-instrument or re-build from scratch each time.</li>
+<li>In fact, the very first iteration of <i>baggage</i> was built to enable Retro, so I could iterate on context-propagation ideas without having to re-instrument or re-build from scratch each time.</li>
 
-<li>We also studied inter-thread communication patterns to identify candidate instrumentation points; that work is captured in Nicolas Schäfer's MSc thesis (<a href="resources/schaefer2021thesis.pdf">PDF</a>).</li>
+<li>We also studied inter-thread communication patterns to identify candidate instrumentation points; that work is captured in Nicolas Schäfer's MSc thesis.
+<div class="related-papers">
+<div class="ref"><span class="ref-title">Pathfinder: Exploiting Inter-Thread Communication for Request Flow Instrumentation</span><br/><span class="ref-meta">Nicolas Schäfer, Masters Thesis, Saarland University, 2021 &middot; <a href="resources/schaefer2021thesis.pdf">PDF</a> &middot; <a href="https://github.com/JonathanMace/instrumentationhelper">GitHub</a></span></div>
+</div>
+</li>
 
-<li>Getting instrumentation into production systems is as much an organizational challenge as a technical one. I discuss these issues in Chapter 7 of my PhD thesis (<a href="papers/mace_phd_thesis.pdf">PDF</a>). With the recent progress in LLMs and coding agents, automated instrumentation and trace-correctness validation may soon become practical. It is only a matter of time...</li>
+<li>Getting instrumentation into production systems is as much an organizational challenge as a technical one. I discuss these issues in Chapter 7 of my PhD thesis. With the recent progress in LLMs and coding agents, automated instrumentation and trace-correctness validation may soon become practical. It is only a matter of time...
+
+<div class="related-papers">
+<div class="ref"><span class="ref-title">A Universal Architecture for Cross-Cutting Tools in Distributed Systems</span><br/><span class="ref-meta">Jonathan Mace, Ph.D. Thesis, Brown University, 2018 &middot; <a href="papers/mace_phd_thesis.pdf">PDF</a></span></div>
+</div>
+</li>
 </ul>
 </div>
 </div>
+</details>
 
-<h2>Trace Sampling</h2>
-<hr/>
-
+<details class="research-section" id="research-sampling">
+<summary><h2>Trace Sampling</h2><span class="summary-teaser">Biasing and deferring trace sampling decisions</span></summary>
 <div class="row">
 <div class="col">
-<p>Tracing faces a pretty clear trade-off between data volume and computational costs (compute, storage, network, and operational complexity). There is no one-size-fits-all solution to sampling, as different data suits different use cases. I've looked at sampling and retention through a few lenses:</p>
+<p>Tracing faces a clear trade-off between data volume and computational costs (compute, storage, network, and operational complexity). There is no one-size-fits-all solution to sampling, as different data suits different use cases. I've looked at sampling and retention through a few lenses:</p>
 
-<ul>
-<li><b>Tail-based outlier sampling.</b> My early work explored unsupervised techniques to bias sampling toward unusual traces; the goal was to detect outliers without hand-engineering features, despite highly heterogeneous and imbalanced traces. The techniques explored include graph kernels (<a href="papers/mace2013revisiting.pdf">2014 MSc project</a>), clustering (<a href="papers/lascasas2018weighted.pdf">SoCC 2018</a>), and autoencoders (<a href="papers/lascasas2019sifter.pdf">SoCC 2019</a>).</li>
-
-<li><b>Retroactive sampling.</b> Tail sampling has always struck me as a bitter compromise: by the time you decide a request is interesting, you have already lost the trace data you need. Hindsight revisits the design assumptions behind tail sampling. We found that the overhead of trace collection is not inherent to tracing itself - it comes from transmitting, indexing, and storing traces. Local capture is cheap. Hindsight exploits this by recording all traces into lightweight local ring buffers and persisting them only when a downstream trigger fires (e.g., an error or SLO violation). The key insight is that you can defer the sampling decision until after you know what matters, as long as local storage is cheap and triggers are fast. We built Hindsight from the ground up; its code is open-sourced (<a href="papers/zhang2023hindsight.pdf">NSDI 2023</a>; <a href="https://gitlab.mpi-sws.org/cld/tracing/hindsight">Gitlab</a>).</li>
-
-<li><b>Sampling for derived metrics.</b> Trace-derived aggregate metrics can become biased under non-uniform head-based sampling. We explored this topic without publishing a paper; our notes and proposed directions appear in Reyhaneh Karimipour's MSc thesis (<a href="resources/karimipour2022aggregate.pdf">PDF</a>).</li>
-</ul>
-</div>
+<h3 class="topic">Tail-based outlier sampling</h3>
+<p>My early work explored unsupervised techniques to bias sampling toward unusual traces; the goal was to detect outliers without hand-engineering features, despite highly heterogeneous and imbalanced traces. The techniques explored include graph kernels, clustering, and autoencoders.</p>
+<div class="related-papers">
+<div class="ref"><span class="ref-title">Revisiting End-to-End Trace Comparison with Graph Kernels</span><br/><span class="ref-meta">MSc Project, Brown University, 2014 &middot; <a href="papers/mace2013revisiting.pdf">PDF</a></span></div>
+<div class="ref"><span class="ref-title">Weighted Sampling of Execution Traces: Capturing More Needles and Less Hay</span><br/><span class="ref-meta">SoCC 2018 &middot; <a href="papers/lascasas2018weighted.pdf">PDF</a></span></div>
+<div class="ref"><span class="ref-title">Sifter: Scalable Sampling for Distributed Traces, without Feature Engineering</span><br/><span class="ref-meta">SoCC 2019 &middot; <a href="papers/lascasas2019sifter.pdf">PDF</a></span></div>
 </div>
 
-<h2>Telemetry for Models and Agents</h2>
-<hr/>
-
-<div class="row">
-<div class="col">
-<p>Models and agents are increasingly consumers of telemetry, not just humans. This raises concrete systems questions: how should we design and integrate those agents? What representations and interfaces enable automated tools to use telemetry effectively? Several recent projects explore this direction:</p>
-
-<ul>
-<li><b>Telemeta.</b> Large-scale telemetry lacks semantic context: metric names are opaque; table relationships are implicit; tables are overloaded; and data is unnormalized. Making effective use of telemetry requires extensive discovery: understanding where data lives, what form it takes, and what rules apply to extract it. Telemeta extracts and indexes semantic models from metric data - what metrics measure, what columns represent, how tables relate, and hidden assumptions about data formats - to give agents a structured foundation for interpreting telemetry. This is an ongoing project I lead at Microsoft.</li>
-
-<li><b>Causal Discovery.</b> Causal reasoning is a powerful technique for root-cause analysis when metrics have known causal relationships. The challenge is constructing the causal graph: data-driven discovery struggles with cloud telemetry because incidents are rare and heterogeneous. In Atlas, we sidestepped this by using LLMs to extract causal graphs from system documentation rather than from observational data, thus treating graph construction as knowledge extraction. Atlas decomposes a system into LLM agents that interpret component descriptions and identify pairwise causal relationships (<a href="https://arxiv.org/pdf/2407.08694.pdf">arXiv 2024</a>).</li>
-
-<li><b>AIOps Benchmarking.</b> Evaluating AI agents on cloud-operations tasks requires realistic, controlled environments. AIOpsLab is a benchmark framework that deploys live microservice applications, injects realistic faults, and provides agents with a controlled interface to observe telemetry and take actions - supporting tasks like detection, localization, root-cause analysis, and mitigation (<a href="papers/chen2025aiopslab.pdf">MLSys 2025</a>).</li>
-
-<li><b>Retry Bugs.</b> Retry logic is notoriously hard to test and frequently breaks in production. We combined LLMs with static analysis and fault injection to automatically detect retry bugs, finding over 100 previously unknown issues across major distributed systems (<a href="papers/stoica2024retry.pdf">SOSP 2024</a>).</li>
-
-<li><b>Time-Series Anomaly Detection.</b> Black-box anomaly-detection algorithms are hard to inspect and validate. We used LLMs to generate anomaly-detection programs for time-series metrics; programs are human-readable and can be reviewed before deployment (<a href="https://arxiv.org/pdf/2501.14170.pdf">arXiv 2025</a>).</li>
-</ul>
-</div>
+<h3 class="topic">Retroactive sampling</h3>
+<p>Tail sampling has always struck me as a bitter compromise: by the time you decide a request is interesting, you have already lost the trace data you need. With Hindsight, we revisited the assumptions behind it, and found that the overhead of tracing comes not from capturing trace data, but from transmitting, indexing, and storing it. Local capture is cheap. So Hindsight records every request into lightweight local ring buffers, and persists a trace only when a downstream trigger fires (e.g., an error or SLO violation). You can defer the sampling decision until after you know what matters &ndash; as long as capture is fast enough to record everything, which meant building Hindsight from the ground up for very high throughput.</p>
+<div class="related-papers">
+<div class="ref"><span class="ref-title">The Benefit of Hindsight: Tracing Edge-Cases in Distributed Systems</span><br/><span class="ref-meta">NSDI 2023 &middot; <a href="papers/zhang2023hindsight.pdf">PDF</a> &middot; <a href="https://github.com/JonathanMace/hindsight">GitHub</a></span></div>
 </div>
 
-<h2>Systems Building</h2>
-<hr/>
-
-<div class="row">
-<div class="col">
-<p>Many of my projects culminate in working systems - for me, a research idea is only worthwhile if it survives practical constraints. Three themes recur across these systems:</p>
-
-<ul>
-<li><b>Resource management.</b> Sharing resources fairly without sacrificing utilization is hard, especially when request costs vary widely and are unknown at schedule time. Retro and 2DFQ both tackled multi-tenant isolation: Retro at the level of distributed components, 2DFQ at the level of thread pools within a process (<a href="papers/mace2015retro.pdf">NSDI 2015</a>; <a href="papers/mace20162dfq.pdf">SIGCOMM 2016</a>).</li>
-
-<li><b>Performance Predictability.</b> Clockwork is a multi-tenant DNN serving system; in this project we asked whether tail latency could be eliminated rather than merely tolerated. The key insight was that DNN inference is deterministic - if you consolidate all scheduling choices centrally and treat any timing deviation as an error, you can achieve six-nines SLO compliance. We built Clockwork from the ground up and open-sourced it; at OSDI 2020 the work received the Distinguished Artifact award (<a href="papers/gujarati2020serving.pdf">OSDI 2020</a>; <a href="https://gitlab.mpi-sws.org/cld/ml/clockwork">GitLab</a>).</li>
-
-<li><b>Microservices for Research.</b> Experimenting with end-to-end ideas in microservices requires changing scaffolding across many services - a tedious, time-consuming task. Blueprint separates workflow logic from infrastructure choices, letting researchers swap RPC frameworks, enable tracing, or add replication with a few lines of config rather than hundreds of lines of code (<a href="papers/anand2023blueprint.pdf">SOSP 2023</a>; <a href="https://github.com/Blueprint-uServices/blueprint">GitHub</a>).</li>
-</ul>
+<h3 class="topic">Sampling for derived metrics</h3>
+<p>Trace-derived aggregate metrics can become biased under non-uniform head-based sampling. We explored this topic without publishing a paper; our notes and proposed directions appear in Reyhaneh Karimipour's MSc thesis.</p>
+<div class="related-papers">
+<div class="ref"><span class="ref-title">Powering Accurate Aggregate Analysis with Representative Distributed Tracing</span><br/><span class="ref-meta">Reyhaneh Karimipour, Masters Thesis, Saarland University, 2022 &middot; <a href="resources/karimipour2022aggregate.pdf">PDF</a></span></div>
 </div>
+</div>
+</div>
+</details>
+
 </div>
 
 </div>
@@ -329,14 +449,34 @@
 <div class="container publications">
 
 <div class="row">
-<div class="col newyear">2025</div>
+<div class="col newyear">2026</div>
+</div>
+
+<div class="row paper">
+<div class="col">
+<div class="title">Kustodian: Discovering Cloud Telemetry Semantics for Agentic Querying</div>
+<div class="authors">Lucas Castanheira, Philip A. Bernstein, Jonathan Mace</div>
+<div><span class="venue">arXiv preprint</span>, <span class="year">2026</span>. <span class="links">[<a href="papers/castanheira2026kustodian.pdf">PDF</a>]</span></div>
+</div>
+</div>
+
+<div class="row paper">
+<div class="col">
+<div class="title">Generating Representative Microservice Benchmarks with Palette</div>
+<div class="authors">Ali Fahad Khan Lodhi, Vaastav Anand, Matheus Stolet, Jonathan Mace, Antoine Kaufmann</div>
+<div><span class="venue">arXiv preprint</span>, <span class="year">2026</span>. <span class="links">[<a href="papers/lodhi2026generating.pdf">PDF</a>] [<a href="https://github.com/Blueprint-uServices/palette">GitHub</a>]</span></div>
+</div>
+</div>
+
+<div class="row">
+<div class="col newyear divider">2025</div>
 </div>
 
 <div class="row paper">
 <div class="col">
 <div class="title">AIOpsLab: A Holistic Framework for Evaluating AI Agents for Enabling Autonomous Cloud</div>
 <div class="authors">Yinfang Chen, Manish Shetty, Gagan Somashekar, Minghua Ma, Yogesh Simmhan, Jonathan Mace, Chetan Bansal, Rujia Wang, Saravan Rajmohan</div>
-<div><span class="venue">MLSys</span>, <span class="year">2025</span>. <span class="links">[<a href="papers/chen2025aiopslab.pdf">PDF</a>]</span></div>
+<div><span class="venue">MLSys</span>, <span class="year">2025</span>. <span class="links">[<a href="papers/chen2025aiopslab.pdf">PDF</a>] [<a href="https://github.com/microsoft/AIOpsLab">GitHub</a>]</span></div>
 </div>
 </div>
 
@@ -352,7 +492,7 @@
 <div class="col">
 <div class="title">Generating Representative Macrobenchmark Microservice Systems from Distributed Traces with Palette</div>
 <div class="authors">Vaastav Anand, Matheus Stolet, Jonathan Mace, Antoine Kaufmann</div>
-<div><span class="venue">APSys</span>, <span class="year">2025</span>. <span class="links">[<a href="papers/anand2025generating.pdf">PDF</a>]</span></div>
+<div><span class="venue">APSys</span>, <span class="year">2025</span>. <span class="links">[<a href="papers/anand2025generating.pdf">PDF</a>] [<a href="https://github.com/Blueprint-uServices/palette">GitHub</a>]</span></div>
 </div>
 </div>
 
@@ -376,7 +516,7 @@
 <div class="col">
 <div class="title">Argos: Agentic Time-Series Anomaly Detection with Autonomous Rule Generation via Large Language Models</div>
 <div class="authors">Yile Gu, Yuxuan Xiong, Jonathan Mace, Yong Jiang, Yulong Hu, Baris Kasikci, Peng Cheng</div>
-<div><span class="venue">arXiv preprint</span>, <span class="year">2025</span>. <span class="links">[<a href="papers/gu2025argos.pdf">PDF</a>]</span></div>
+<div><span class="venue">arXiv preprint</span>, <span class="year">2025</span>. <span class="links">[<a href="papers/gu2025argos.pdf">PDF</a>] [<a href="https://github.com/microsoft/argos">GitHub</a>]</span></div>
 </div>
 </div>
 
@@ -396,7 +536,7 @@
 <div class="col">
 <div class="title">If At First You Don't Succeed, Try, Try, Again...? Insights and LLM-informed Tooling for Detecting Retry Bugs in Software Systems</div>
 <div class="authors">Bogdan Stoica, Utsav Sethi, Yiming Su, Cyrus Zhou, Shan Lu, Jonathan Mace, Madan Musuvathi, Suman Nath</div>
-<div><span class="venue">SOSP</span>, <span class="year">2024</span>. <span class="links">[<a href="papers/stoica2024retry.pdf">PDF</a>]</span></div>
+<div><span class="venue">SOSP</span>, <span class="year">2024</span>. <span class="links">[<a href="papers/stoica2024retry.pdf">PDF</a>] [<a href="https://github.com/bastoica/wasabi">GitHub</a>]</span></div>
 </div>
 </div>
 
@@ -424,7 +564,7 @@
 <div class="col">
 <div class="title">Antipode: Enforcing Cross-Service Causal Consistency in Distributed Applications</div>
 <div class="authors">João Loff, Daniel Porto, João Garcia, Jonathan Mace, Rodrigo Rodrigues</div>
-<div><span class="venue">SOSP</span>, <span class="year">2023</span>. <span class="links">[<a href="papers/loff2023antipode.pdf">PDF</a>]</span></div>
+<div><span class="venue">SOSP</span>, <span class="year">2023</span>. <span class="links">[<a href="papers/loff2023antipode.pdf">PDF</a>] [<a href="https://github.com/Antipode-SOSP23">GitHub</a>]</span></div>
 </div>
 </div>
 
@@ -440,7 +580,7 @@
 <div class="col">
 <div class="title">The Benefit of Hindsight: Tracing Edge-Cases in Distributed Systems</div>
 <div class="authors">Lei Zhang, Zhiqiang Xie, Vaastav Anand, Ymir Vigfusson, Jonathan Mace</div>
-<div><span class="venue">NSDI</span>, <span class="year">2023</span>. <span class="links">[<a href="papers/zhang2023hindsight.pdf">PDF</a>] [<a href="https://gitlab.mpi-sws.org/cld/tracing/hindsight">GitLab</a>]</span></div>
+<div><span class="venue">NSDI</span>, <span class="year">2023</span>. <span class="links">[<a href="papers/zhang2023hindsight.pdf">PDF</a>] [<a href="https://github.com/JonathanMace/hindsight">GitHub</a>]</span></div>
 </div>
 </div>
 
@@ -476,7 +616,7 @@
 <div class="col">
 <div class="title">See it to Believe it? The Role of Visualisation in Systems Research</div>
 <div class="authors">Thomas Davidson, Jonathan Mace</div>
-<div><span class="venue">SoCC</span>, <span class="year">2022</span>. <span class="links">[<a href="papers/davidson2022visualization.pdf">PDF</a>]</span></div>
+<div><span class="venue">SoCC</span>, <span class="year">2022</span>. <span class="links">[<a href="papers/davidson2022visualization.pdf">PDF</a>] [<a href="https://github.com/JonathanMace/sysviz">Data</a>]</span></div>
 </div>
 </div>
 
@@ -504,7 +644,7 @@
 <div class="col">
 <div class="title">Serving DNNs like Clockwork: Performance Predictability from the Bottom Up</div>
 <div class="authors">Arpan Gujarati, Reza Karimi, Safya Alzayat, Wei Hao, Antoine Kaufmann, Ymir Vigfusson, Jonathan Mace</div>
-<div><span class="venue">OSDI</span>, <span class="year">2020</span>. <span class="links">[<a href="papers/gujarati2020serving.pdf">PDF</a>] [<a href="https://gitlab.mpi-sws.org/cld/ml/clockwork">GitLab</a>]</span></div>
+<div><span class="venue">OSDI</span>, <span class="year">2020</span>. <span class="links">[<a href="papers/gujarati2020serving.pdf">PDF</a>] [<a href="https://github.com/JonathanMace/clockwork">GitHub</a>]</span></div>
 <div class="papernote"><i class="fas fa-trophy"></i> Distinguished Artifact Award</div>
 </div>
 </div>
@@ -699,7 +839,7 @@
 <div class="col">
 <div class="title">Pathfinder: Exploiting Inter-Thread Communication for Request Flow Instrumentation</div>
 <div class="authors">Nicolas Schäfer</div>
-<div><span class="venue">Masters Thesis, Saarland University</span>, <span class="year">2021</span>. <span class="links">[<a href="resources/schaefer2021thesis.pdf">PDF</a>]</span></div>
+<div><span class="venue">Masters Thesis, Saarland University</span>, <span class="year">2021</span>. <span class="links">[<a href="resources/schaefer2021thesis.pdf">PDF</a>] [<a href="https://github.com/JonathanMace/instrumentationhelper">GitHub</a>]</span></div>
 </div>
 </div>
 
@@ -741,17 +881,58 @@
 </div>
 </div>
 
-<h2>Other Resources</h2>
+<h2>Code &amp; Data</h2>
 
 <div class="row">
 <div class="col">
+<p>Research projects and code are scattered across a few locations:</p>
+<ul>
+<li><a href="https://github.com/JonathanMace">github.com/JonathanMace</a> (personal projects)</li>
+<li><a href="https://gitlab.mpi-sws.org/cld">gitlab.mpi-sws.org/cld</a> (MPI-SWS projects)</li>
+<li><a href="https://github.com/brownsys">github.com/brownsys</a> (Brown University projects)</li>
+<li><a href="https://github.com/tracingplane">github.com/tracingplane</a> (Brown University projects)</li>
+</ul>
+<p>Other artifacts:</p>
 <ul>
 <li><a href="https://gitlab.mpi-sws.org/cld/systems">Instrumented forks of various systems</a> (GitLab)</li>
 <li><a href="https://gitlab.mpi-sws.org/cld/trace-datasets">Datasets collected</a> (GitLab)</li>
-<li><a href="https://gitlab.mpi-sws.org/cld/tracing/hindsight-grpc">Microbricks benchmark system</a> (GitLab)</li>
+<li><a href="https://github.com/JonathanMace/hindsight-grpc">Microbricks benchmark system</a> (GitHub)</li>
 <li><a href="https://gitlab.mpi-sws.org/cld/workloads/tpcds">TPCDS Spark implementation</a> (GitLab)</li>
 <li>Visualization demos: <a href="https://cs.brown.edu/people/jcmace/#Demos">Demos</a> | <a href="https://github.com/brownsys/tracing-framework/tree/master/xtrace/visualization">Source code</a></li>
 </ul>
+</div>
+</div>
+
+<div class="awards">
+<h2>Awards</h2>
+
+<div class="row">
+<div class="col">
+<ul class="awardslist">
+<li><b>2020/11</b> Distinguished Artifact Award at OSDI 2020, for <a href="papers/gujarati2020serving.pdf">Serving DNNs like Clockwork: Performance Predictability from the Bottom Up</a>.</li>
+<li><b>2020/02</b> Finalist for the Facebook ML Systems research award, for our work on DNN serving. <a href="https://research.fb.com/blog/2020/02/announcing-the-winners-of-the-systems-for-machine-learning-rfp/"><i style="font-size: 10px; vertical-align: top" class="fas fa-external-link-alt"></i></a></li>
+<li><b>2018/10</b> Honorable Mention for the 2018 ACM SIGOPS Dennis M. Ritchie Doctoral Dissertation Award, for my thesis <a href="papers/mace_phd_thesis.pdf">A Universal Architecture for Cross-Cutting Tools in Distributed Systems</a>.</li>
+<li><b>2016/09</b> <a href="https://research.fb.com/fellows/mace-jonathan/">Facebook PhD Fellowship</a> in Distributed Systems (2016-2018).</li>
+<li><b>2016/06</b> "Best of the Rest" invited speaker at USENIX ATC 2016, for Pivot Tracing.</li>
+<li><b>2015/10</b> Best Paper Award at SOSP 2015, for <a href="papers/mace2015pivot.pdf">Pivot Tracing: Dynamic Causal Monitoring for Distributed Systems</a>; later invited to CACM Research Highlights and ACM TOCS.</li>
+</ul>
+</div>
+</div>
+</div>
+
+<div class="awards service">
+<h2>Service</h2>
+
+<div class="row">
+<div class="col">
+<ul class="awardslist">
+<li>Co-General Chair, SOSP 2023</li>
+<li>Co-Organizer, Blueprint Workshop at SOSP 2024</li>
+<li>Lead Organizer, Cornell, Maryland, Max Planck Pre-doctoral Research School (CMMRS 2022)</li>
+<li>Program committees: HotOS 2027; SOSP 2021&ndash;2025; OSDI 2021&ndash;2024; NSDI 2022, 2026; ATC 2021; EuroSys 2021; SoCC 2020</li>
+<li>EuroSys Roger Needham PhD Award Committee, 2022</li>
+</ul>
+</div>
 </div>
 </div>
 
@@ -792,7 +973,7 @@
 <div class="container">
 <div class="myfooter">
 <div class="row">
-<div class="col-md" align="center" style="padding-bottom: 10px; color: rgba(0,0,0,0.5);">© Jonathan Mace</div>
+<div class="col-md" align="center" style="padding-bottom: 10px; color: rgba(0,0,0,0.5);">© Jonathan Mace &middot; Last updated December 2026</div>
 </div>
 </div>
 </div>
@@ -805,6 +986,6 @@
 <script src="bootstrap-4.1.3-dist/js/bootstrap.min.js"></script>
 
 <!-- Custom scripts -->
-<script src="scripts.js"></script>
+<script src="scripts.js?v=20261216"></script>
 </body>
 </html>
