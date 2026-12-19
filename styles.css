@@ -314,6 +314,15 @@ body.me .container {
     margin-right: auto;
 }
 
+/* Same text width as the About Me column (.about-page) at every viewport:
+   without its own side padding, this .container's .row/.col gutters cancel
+   out and the text spans the full column. (#research outranks the
+   body.me .container padding rule.) */
+#research .research-detail {
+    padding-left: 0;
+    padding-right: 0;
+}
+
 /* Research: collapsible sections */
 .research-group {
     margin-top: 2rem;
