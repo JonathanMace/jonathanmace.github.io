@@ -233,53 +233,126 @@ body.me .container {
     font-size: 15px;
 }
 
-/* Publications */
-.publications .paper {
-    font-size: 14px;
-    font-weight: 500;
-    padding-bottom: 0.75rem;
-    line-height: 1.3;
-    text-align: left;
-}
-
-.publications .paper .col {
-    margin-left: 90px;
+/* Publications: same reading column as the About Me and Research tabs */
+#publications .publications {
+    max-width: 46rem;
+    margin-left: auto;
+    margin-right: auto;
     padding-left: 0;
-    display: list-item;
-    list-style-type: disc;
-    list-style-position: outside;
+    padding-right: 0;
 }
 
-.publications .paper.paper-with-image .paper-image {
-    margin-left: 78px;
-    padding-right: 10px;
+/* Publications: entries set like the Research tab's paper references -
+   sans apparatus, medium-weight title, muted authors and details, pale left rule */
+.pub-years {
+    margin-top: 1.5rem;
 }
 
-.publications .paper.paper-with-image .col {
-    margin-left: 0px;
-    list-style-type: none;
+.pub-year {
+    position: relative;
 }
 
-.publications .paper .col > div {
-    padding-bottom: 2px;
+.pub-year + .pub-year {
+    margin-top: 2rem;
 }
 
-.publications .title {
-    font-weight: 700;
-    display: inline-block;
+.pub-year-label {
+    font-family: proxima-nova, "Proxima Nova", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-size: 1rem;
+    font-weight: 500;
+    line-height: 1.4rem;
+    letter-spacing: 0.04em;
+    color: rgba(0, 0, 0, 0.4);
+    margin: 0 0 0.5rem 0;
 }
 
-.publications .authors {
+.pub-list {
+    font-family: proxima-nova, "Proxima Nova", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    border-left: 2px solid #e8eef6;
+    padding-left: 1rem;
 }
 
-.publications .authors .jonathanmace {
+.pub + .pub {
+    margin-top: 1rem;
 }
 
-.publications .venue {
-    font-style: italic;
+.pub-title {
+    font-size: 1rem;
+    font-weight: 500;
+    line-height: 1.4rem;
+    color: #333;
+    text-wrap: pretty;
 }
 
-.publications .year {
+.pub-authors,
+.pub-meta {
+    font-size: 0.9rem;
+    line-height: 1.3rem;
+}
+
+.pub-authors {
+    margin-top: 0.1rem;
+    color: rgba(0, 0, 0, 0.6);
+}
+
+.pub-authors .me {
+    font-weight: 500;
+    color: #333;
+}
+
+.pub-meta {
+    color: rgba(0, 0, 0, 0.4);
+}
+
+.pub-venue {
+    color: rgba(0, 0, 0, 0.6);
+}
+
+.pub-award {
+    color: #a8641c;
+}
+
+.pub-award i {
+    font-size: 0.8em;
+    margin-right: 0.3em;
+}
+
+.pub-with-image {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+}
+
+.pub-with-image .pub-text {
+    flex: 1 1 auto;
+}
+
+.pub-cover {
+    width: 52px;
+    flex: 0 0 auto;
+    margin-top: 0.2rem;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+}
+
+/* Wide screens: hang each year in the margin, level with its first title */
+@media (min-width: 992px) {
+    .pub-year-label {
+        position: absolute;
+        top: 0;
+        left: -6rem;
+        width: 4.5rem;
+        margin: 0;
+        text-align: right;
+    }
+}
+
+h2.pub-section-heading {
+    margin-top: 3.5rem;
+    margin-bottom: 1rem;
+}
+
+.pub-list-flat {
+    margin-top: 0.5rem;
 }
 
 .publications .links a {
@@ -287,24 +360,12 @@ body.me .container {
     font-weight: 500;
 }
 
-.publications .newyear {
-    color: rgba(0, 0, 0, 0.5);
-    font-weight: 500;
-    margin-bottom: -18px;
-}
-
-.publications .newyear.divider {
-    border-top: 2px dotted #dcdcdc;
-    margin-top: 10px;
-    padding-top: 10px;
-}
-
-.publications .papernote {
-    font-weight: 500;
-}
-
-.distributed-tracing-in-practice-cover {
-    width: 60px;
+/* Publications: phones - drop nested container padding, as on the About Me and Research tabs */
+@media (max-width: 575px) {
+    #publications .container {
+        padding-left: 0;
+        padding-right: 0;
+    }
 }
 
 /* Research: narrower reading column */
