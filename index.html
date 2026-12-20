@@ -20,7 +20,7 @@
     <link rel="stylesheet" href="fonts.css?v=20261219">
 
     <!-- Custom styles -->
-    <link rel="stylesheet" href="styles.css?v=20261219c">
+    <link rel="stylesheet" href="styles.css?v=20261220a">
 </head>
 
 <body class="me">
@@ -155,7 +155,7 @@
 <p class="group-intro">My current focus is <b>AI agents</b> and the harnesses they run in. Agents are increasingly part of how cloud systems are designed, built, and operated.</p>
 
 <details class="research-section" id="research-harnesses">
-<summary><h2>Agent-Defined Harnesses</h2><span class="summary-teaser">Harnesses provide the mechanisms, agents provide the policies</span></summary>
+<summary><h2>Agent-Defined Harnesses</h2></summary>
 <div class="row">
 <div class="col">
 
@@ -177,7 +177,7 @@
 </details>
 
 <details class="research-section" id="research-telemetry">
-<summary><h2>Telemetry for Agents</h2><span class="summary-teaser">Discovering and documenting telemetry semantics</span></summary>
+<summary><h2>Telemetry for Agents</h2></summary>
 <div class="row">
 <div class="col">
 <p><b>Kustodian</b> is a system I built at Microsoft to help agents query production telemetry correctly. Telemetry used to be read mostly by people and dashboards; increasingly, it's read by agents. In Azure App Service, for example, agents now write 78% of telemetry queries outside of dashboards and automation (as of September 2026). But they frequently get those queries wrong.</p>
@@ -205,7 +205,7 @@
 <p class="group-intro">Much of my research over the years has looked at how to build and operate systems that are reliable and performant by design.  More recently that's extended to asking how AI can help.</p>
 
 <details class="research-section" id="research-building">
-<summary><h2>Building Cloud Systems</h2><span class="summary-teaser">Abstractions for easily building and configuring microservices</span></summary>
+<summary><h2>Building Cloud Systems</h2></summary>
 <div class="row">
 <div class="col">
 <p>This thread of my work asks whether we can build cloud applications from higher-level specifications.</p>
@@ -227,7 +227,7 @@
 </details>
 
 <details class="research-section" id="research-cloudops">
-<summary><h2>AI for Systems</h2><span class="summary-teaser">Using AI to operate cloud systems</span></summary>
+<summary><h2>AI for Systems</h2></summary>
 <div class="row">
 <div class="col">
 <p>At Microsoft, I've also worked on several projects asking how models and agents can help operate cloud systems: what representations and interfaces let them make use of telemetry and other operational data, and how we should evaluate them.</p>
@@ -263,7 +263,7 @@
 </details>
 
 <details class="research-section" id="research-serving">
-<summary><h2>Performance and Resource Management</h2><span class="summary-teaser">DNN serving and managing resources in multi-tenant systems</span></summary>
+<summary><h2>Performance and Resource Management</h2></summary>
 <div class="row">
 <div class="col">
 <p>Observability helps us understand what a system is doing; it's only natural to then want to control it: to make its performance predictable, and to share its resources fairly.</p>
@@ -292,7 +292,7 @@
 <p class="group-intro">I've made foundational contributions to distributed tracing, with work covering the whole pipeline, from instrumentation and context propagation, to collection and sampling, to analysis and other downstream use cases. Beyond tracing, my work developed the more general notion of <i>cross-cutting tools</i> &ndash; tools that perform some end-to-end task across all components of a system at runtime.</p>
 
 <details class="research-section" id="research-tracing">
-<summary><h2>Distributed Tracing</h2><span class="summary-teaser">Tracing request flows end-to-end across components</span></summary>
+<summary><h2>Distributed Tracing</h2></summary>
 <div class="row">
 <div class="col">
 <p>A few highlights from my work on distributed tracing:</p>
@@ -335,7 +335,7 @@
 </details>
 
 <details class="research-section" id="research-crosscutting">
-<summary><h2>Cross-Cutting Tools</h2><span class="summary-teaser">Generalizing context propagation beyond distributed tracing</span></summary>
+<summary><h2>Cross-Cutting Tools</h2></summary>
 <div class="row">
 <div class="col">
 <p>Tracing is just one example of a <i>cross-cutting tool</i>: a tool that needs to co-ordinate across components and layers of the system because it cares about measuring or enforcing some end-to-end property.</p>
@@ -373,7 +373,7 @@
 </details>
 
 <details class="research-section" id="research-instrumentation">
-<summary><h2>Tracing Instrumentation</h2><span class="summary-teaser">Instrumenting systems for context propagation</span></summary>
+<summary><h2>Tracing Instrumentation</h2></summary>
 <div class="row">
 <div class="col">
 <p>Instrumentation is the unglamorous bottleneck of tracing. I have instrumented many systems for context propagation &ndash; Hadoop, HDFS, Spark, HBase, microbenchmarks, and <a href="https://gitlab.mpi-sws.org/cld/systems">more</a> &ndash; and that hands-on work shaped much of my understanding of what is realistic to expect from engineers.</p>
@@ -401,7 +401,7 @@
 </details>
 
 <details class="research-section" id="research-sampling">
-<summary><h2>Trace Sampling</h2><span class="summary-teaser">Biasing and deferring trace sampling decisions</span></summary>
+<summary><h2>Trace Sampling</h2></summary>
 <div class="row">
 <div class="col">
 <p>Tracing faces a clear trade-off between data volume and computational costs (compute, storage, network, and operational complexity). There is no one-size-fits-all solution to sampling, as different data suits different use cases. I've looked at sampling and retention through a few lenses:</p>
