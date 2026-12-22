@@ -213,7 +213,7 @@
 <h3 class="topic">Microservices for research</h3>
 <p>Trying out an end-to-end idea, such as a new overload-control mechanism or circuit breakers, usually means retrofitting it across every service in a microservice application &ndash; tedious enough that it's hard to experiment and find out which mechanisms actually work. Blueprint makes this easy. Its key idea is a small set of abstractions that separate application logic from cross-cutting infrastructure concerns &ndash; RPC frameworks, tracing, replication &ndash; so changing any of them takes a few lines of specification rather than hundreds of lines of code. We originally built Blueprint to streamline our own research on microservices, but its abstractions turned out to be a good foundation for having LLMs design and build systems.</p>
 <div class="related-papers">
-<div class="ref"><span class="ref-title">Blueprint: A Toolchain for Highly-Reconfigurable Microservice Applications</span><br/><span class="ref-meta">SOSP 2023 &middot; <a href="papers/anand2023blueprint.pdf">PDF</a> &middot; <a href="https://github.com/Blueprint-uServices/blueprint">GitHub</a></span></div>
+<div class="ref"><span class="ref-title">Blueprint: A Toolchain for Highly-Reconfigurable Microservices</span><br/><span class="ref-meta">SOSP 2023 &middot; <a href="papers/anand2023blueprint.pdf">PDF</a> &middot; <a href="https://github.com/Blueprint-uServices/blueprint">GitHub</a></span></div>
 </div>
 
 <h3 class="topic">Intent-based system design</h3>
@@ -238,7 +238,7 @@
 <p>Evaluating agents on cloud operations needs realistic, controlled environments. We laid out what such a framework needs, then built AIOpsLab: it deploys live microservice applications, injects faults, and gives agents a controlled interface for observing and acting on the system, across detection, localization, root-cause analysis, and mitigation.</p>
 <div class="related-papers">
 <div class="ref"><span class="ref-title">Building AI Agents for Autonomous Clouds: Challenges and Design Principles</span><br/><span class="ref-meta">SoCC 2024 &middot; <a href="papers/shetty2024building.pdf">PDF</a></span></div>
-<div class="ref"><span class="ref-title">AIOpsLab: A Holistic Framework for Evaluating AI Agents for Enabling Autonomous Cloud</span><br/><span class="ref-meta">MLSys 2025 &middot; <a href="papers/chen2025aiopslab.pdf">PDF</a> &middot; <a href="https://github.com/microsoft/AIOpsLab">GitHub</a></span></div>
+<div class="ref"><span class="ref-title">AIOpsLab: A Holistic Framework to Evaluate AI Agents for Enabling Autonomous Clouds</span><br/><span class="ref-meta">MLSys 2025 &middot; <a href="papers/chen2025aiopslab.pdf">PDF</a> &middot; <a href="https://github.com/microsoft/AIOpsLab">GitHub</a></span></div>
 </div>
 
 <h3 class="topic">Retry bugs</h3>
@@ -383,7 +383,7 @@
 
 <li>We also studied inter-thread communication patterns to identify candidate instrumentation points; that work is captured in Nicolas Schäfer's MSc thesis.
 <div class="related-papers">
-<div class="ref"><span class="ref-title">Pathfinder: Exploiting Inter-Thread Communication for Request Flow Instrumentation</span><br/><span class="ref-meta">Nicolas Schäfer, Masters Thesis, Saarland University, 2021 &middot; <a href="resources/schaefer2021thesis.pdf">PDF</a> &middot; <a href="https://github.com/JonathanMace/instrumentationhelper">GitHub</a></span></div>
+<div class="ref"><span class="ref-title">Pathfinder: Exploiting Inter-Thread Communication for Request Flow Instrumentation</span><br/><span class="ref-meta">Nicolas Valentin Schäfer, Masters Thesis, Saarland University, 2021 &middot; <a href="resources/schaefer2021thesis.pdf">PDF</a> &middot; <a href="https://github.com/JonathanMace/instrumentationhelper">GitHub</a></span></div>
 </div>
 </li>
 
@@ -482,7 +482,7 @@
 <div class="pub-list">
 
 <div class="pub">
-<div class="pub-title">AIOpsLab: A Holistic Framework for Evaluating AI Agents for Enabling Autonomous Cloud</div>
+<div class="pub-title">AIOpsLab: A Holistic Framework to Evaluate AI Agents for Enabling Autonomous Clouds</div>
 <div class="pub-authors">Yinfang Chen, Manish Shetty, Gagan Somashekar, Minghua Ma, Yogesh Simmhan, <span class="me">Jonathan Mace</span>, Chetan Bansal, Rujia Wang, Saravan Rajmohan</div>
 <div class="pub-meta"><span class="pub-venue">MLSys 2025</span> &middot; <a href="papers/chen2025aiopslab.pdf">PDF</a> &middot; <a href="https://github.com/microsoft/AIOpsLab">GitHub</a></div>
 </div>
@@ -507,7 +507,7 @@
 
 <div class="pub">
 <div class="pub-title">Automated Service Design with Cerulean</div>
-<div class="pub-authors">Vaastav Anand, Akshay Kumbhare, Christopher Irvene, Chetan Bansal, Gagan Somashekar, <span class="me">Jonathan Mace</span>, Pedro Las-Casas, Rodrigo Fonseca</div>
+<div class="pub-authors">Vaastav Anand, Alok Gautam Kumbhare, Celine Irvene, Chetan Bansal, Gagan Somashekar, <span class="me">Jonathan Mace</span>, Pedro Las-Casas, Ricardo Bianchini, Rodrigo Fonseca</div>
 <div class="pub-meta"><span class="pub-venue">AIOps 2025</span> &middot; <a href="papers/anand2025automated.pdf">PDF</a></div>
 </div>
 </div>
@@ -519,13 +519,13 @@
 
 <div class="pub">
 <div class="pub-title">Building AI Agents for Autonomous Clouds: Challenges and Design Principles</div>
-<div class="pub-authors">Manish Shetty, Yinfang Chen, Gagan Somashekar, Minghua Ma, Yogesh Simmhan, Xuchao Zhang, <span class="me">Jonathan Mace</span>, Pedro Las-Casas, Shachee Gupta, Suman Nath, Chetan Bansal, Saravan Rajmohan</div>
+<div class="pub-authors">Manish Shetty, Yinfang Chen, Gagan Somashekar, Minghua Ma, Yogesh Simmhan, Xuchao Zhang, <span class="me">Jonathan Mace</span>, Dax Vandevoorde, Pedro Las-Casas, Shachee Mishra Gupta, Suman Nath, Chetan Bansal, Saravan Rajmohan</div>
 <div class="pub-meta"><span class="pub-venue">SoCC 2024</span> &middot; <a href="papers/shetty2024building.pdf">PDF</a></div>
 </div>
 
 <div class="pub">
 <div class="pub-title">If At First You Don't Succeed, Try, Try, Again...? Insights and LLM-informed Tooling for Detecting Retry Bugs in Software Systems</div>
-<div class="pub-authors">Bogdan Stoica, Utsav Sethi, Yiming Su, Cyrus Zhou, Shan Lu, <span class="me">Jonathan Mace</span>, Madan Musuvathi, Suman Nath</div>
+<div class="pub-authors">Bogdan A. Stoica, Utsav Sethi, Yiming Su, Cyrus Zhou, Shan Lu, <span class="me">Jonathan Mace</span>, Madanlal Musuvathi, Suman Nath</div>
 <div class="pub-meta"><span class="pub-venue">SOSP 2024</span> &middot; <a href="papers/stoica2024retry.pdf">PDF</a> &middot; <a href="https://github.com/bastoica/wasabi">GitHub</a></div>
 </div>
 
@@ -542,20 +542,20 @@
 <div class="pub-list">
 
 <div class="pub">
-<div class="pub-title">Blueprint: A Toolchain for Highly-Reconfigurable Microservice Applications</div>
+<div class="pub-title">Blueprint: A Toolchain for Highly-Reconfigurable Microservices</div>
 <div class="pub-authors">Vaastav Anand, Deepak Garg, Antoine Kaufmann, <span class="me">Jonathan Mace</span></div>
 <div class="pub-meta"><span class="pub-venue">SOSP 2023</span> &middot; <a href="papers/anand2023blueprint.pdf">PDF</a> &middot; <a href="https://github.com/Blueprint-uServices/blueprint">GitHub</a></div>
 </div>
 
 <div class="pub">
 <div class="pub-title">Antipode: Enforcing Cross-Service Causal Consistency in Distributed Applications</div>
-<div class="pub-authors">João Loff, Daniel Porto, João Garcia, <span class="me">Jonathan Mace</span>, Rodrigo Rodrigues</div>
+<div class="pub-authors">João Ferreira Loff, Daniel Porto, João Garcia, <span class="me">Jonathan Mace</span>, Rodrigo Rodrigues</div>
 <div class="pub-meta"><span class="pub-venue">SOSP 2023</span> &middot; <a href="papers/loff2023antipode.pdf">PDF</a> &middot; <a href="https://github.com/Antipode-SOSP23">GitHub</a></div>
 </div>
 
 <div class="pub">
 <div class="pub-title">Detection Is Better Than Cure: A Cloud Incidents Perspective</div>
-<div class="pub-authors">Varsha Ganatra, Aditya Parayil, Saurabh Ghosh, Yingnong Kang, Minghua Ma, Chetan Bansal, Suman Nath, <span class="me">Jonathan Mace</span></div>
+<div class="pub-authors">Vaibhav Ganatra, Anjaly Parayil, Supriyo Ghosh, Yu Kang, Minghua Ma, Chetan Bansal, Suman Nath, <span class="me">Jonathan Mace</span></div>
 <div class="pub-meta"><span class="pub-venue">ESEC/FSE 2023</span> &middot; <a href="papers/ganatra2023detection.pdf">PDF</a></div>
 </div>
 
@@ -781,13 +781,13 @@
 
 <div class="pub">
 <div class="pub-title">Efficient DNN Serving: Evaluating the feasibility of FPGAs for multi-tenant model serving</div>
-<div class="pub-authors"><a href="https://fcaspe.github.io/">Franco Caspe</a></div>
+<div class="pub-authors"><a href="https://fcaspe.github.io/">Franco Santiago Caspe</a></div>
 <div class="pub-meta"><span class="pub-venue">Erasmus Masters Thesis, Pazmany Peter Catholic University, 2021</span> &middot; <a href="resources/caspe2021thesis.pdf">PDF</a></div>
 </div>
 
 <div class="pub">
 <div class="pub-title">Pathfinder: Exploiting Inter-Thread Communication for Request Flow Instrumentation</div>
-<div class="pub-authors">Nicolas Schäfer</div>
+<div class="pub-authors">Nicolas Valentin Schäfer</div>
 <div class="pub-meta"><span class="pub-venue">Masters Thesis, Saarland University, 2021</span> &middot; <a href="resources/schaefer2021thesis.pdf">PDF</a> &middot; <a href="https://github.com/JonathanMace/instrumentationhelper">GitHub</a></div>
 </div>
 
